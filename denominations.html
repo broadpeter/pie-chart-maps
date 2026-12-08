@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Europe | Denomination map</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="config.js"></script>
+    <script defer src="denominations.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="page-header">
+        <h1>Europe</h1>
+        <p class="subtitle">Religion &amp; denominations</p>
+      </header>
+      <section class="atlas-layout" aria-label="Denomination and population map">
+        <aside class="map-key">
+          <ul id="religion-legend" aria-label="Religion color legend"></ul>
+        </aside>
+        <figure class="map-panel">
+          <div class="map-container">
+            <span id="map-title" hidden>Map of European religious denominations</span>
+            <svg id="map" data-religion-groups="denominations" viewBox="0 0 960 740" role="img" aria-labelledby="map-title map-description">
+              <desc id="map-description">A Europe-centered conic conformal map cropped from Portugal to the eastern Black Sea. Pie area uses population from data.csv. Slices use percentages from data2.csv for Catholic, Protestant, Orthodox, Muslim, Other, and Unaffiliated. Each pie orders slices largest to smallest; the legend retains its category order. Other combines other Christian denominations with Hindu, Buddhist, folk, Jewish, and other religions. Countries without population or percentage data have outlines only. The original map crop and context outlines are retained.</desc>
+            </svg>
+            <p id="status" role="status">Loading map...</p>
+          </div>
+          <figcaption id="data-note" role="status"></figcaption>
+        </figure>
+      </section>
+      <footer class="page-footer">
+        <h2>Notes</h2>
+        <section>
+          <p>Circle area represents total population from <a href="data.csv">data.csv</a>.
+            Religious percentages come from <a href="data2.csv">data2.csv</a>, which does not specify a year.
+            Each pie runs clockwise from the top, largest slice first; the legend keeps its fixed category order.
+            The tooltip shows all six percentages, ranked largest first, with bars scaled to the largest group.
+            Counts are not estimated or displayed.</p>
+          <p>Other combines other_christian, hindu, buddhist, folk, other_religion, and jewish.
+            christian_total is a redundant subtotal and is not added again.
+            Tooltip percentages retain the supplied values; pies normalize rounded totals to complete the circle.
+            Some source splits are indicative or have conflicting estimates; see the CSV's note column.</p>
+          <p>Hover over a country or its pie to highlight it and bring its pie above other charts and borders.
+            The tooltip stays beside the active pie, flipping at window edges.
+            Shared styling and tooltip settings are in config.js; six-category colors are in denominations.js.
+            <a href="index.html">View the original four-category map</a>.</p>
+        </section>
+        <section>
+          <p>Charts sit at the centroids of visible country shapes. The crop includes the UK and Ireland,
+            but excludes Iceland, Malta, and Cyprus. Georgia, Armenia, Azerbaijan, and Iran remain context outlines only.</p>
+        </section>
+        <section>
+          <p>Made with D3. Boundaries: <a href="https://www.naturalearthdata.com/">Natural Earth</a>
+            via <a href="https://github.com/topojson/world-atlas">World Atlas</a>.
+            A geographic overview, not a statement on disputed borders.</p>
+        </section>
+      </footer>
+    </main>
+  </body>
+</html>

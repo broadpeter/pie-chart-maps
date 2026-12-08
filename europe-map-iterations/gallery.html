@@ -20,7 +20,7 @@
   </head>
   <body>
     <main>
-      <h1>Europe map: twenty-nine stages</h1>
+      <h1>Europe map: fifty-five stages</h1>
       <p class="notice"><strong>Stages 1-9 are reconstructed; stages 10 onward are actual captures.</strong>
         The first nine pages were recreated by replaying the successful edits recorded in this conversation, then captured
         with a consistent 1200-pixel page layout, uniformly scaled to fit complete captures.
@@ -29,7 +29,8 @@
         From stage 10 onward, screenshots are captured after each visual change and added here.</p>
       <p class="notice">Each image opens at full size and can be downloaded below.
         The early stages use illustrative populations and fictional religious shares;
-        stages 8 onward use the supplied 2020 CSV. Questions and confirmations are not separate stages.
+        stages 8-49 use the supplied 2020 CSV. Stages 50 onward use data2.csv percentages
+        with population sizes from data.csv. Questions and confirmations are not separate stages.
         Configuration changes may be recorded even when the appearance is unchanged.</p>
       <div class="grid">
       <article>
@@ -256,6 +257,209 @@
         <p class="metadata">Actual capture: December 7, 2026</p>
         <a href="images/29-linked-country-pie-hover.png"><img src="images/29-linked-country-pie-hover.png" alt="Europe map with linked country and pie hover and updated reading instructions" loading="lazy"></a>
         <a class="download" href="images/29-linked-country-pie-hover.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Country abbreviations</h2>
+        <p>Small, bold country abbreviations such as Bel, Ned, and BiH appear in the center of larger pies and to the right of smaller pies. Text outlines are disabled by default and can be restored with labelOutlineWidth in the configuration. Labels do not intercept hover interactions.</p>
+        <p class="metadata">Actual capture: 19:31 UTC, December 8, 2026</p>
+        <a href="images/30-country-abbreviations.png"><img src="images/30-country-abbreviations.png" alt="Europe religion map with bold three-letter country abbreviations inside larger circles and beside smaller circles" loading="lazy"></a>
+        <a class="download" href="images/30-country-abbreviations.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Optional country labels, hidden</h2>
+        <p>Country abbreviations can now be toggled with showCountryLabels in the configuration and are hidden for now. Enabling them restores the existing bold labels and small-circle placement. Pie charts, borders, and hover interactions are unchanged.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/31-optional-country-labels-hidden.png"><img src="images/31-optional-country-labels-hidden.png" alt="Europe religion map with optional country labels switched off" loading="lazy"></a>
+        <a class="download" href="images/31-optional-country-labels-hidden.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Matching legend slice outlines</h2>
+        <p>Legend wedges now share the pie slices' configured border color, width, and stroke styling. Changing slice-border or sliceBorderWidth updates both the map slices and the legend. Country labels remain hidden.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/32-matching-legend-slice-outlines.png"><img src="images/32-matching-legend-slice-outlines.png" alt="Europe religion map with legend wedges outlined to match the pie slices" loading="lazy"></a>
+        <a class="download" href="images/32-matching-legend-slice-outlines.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Minimal map layout</h2>
+        <p>A compact title and subtitle sit above a horizontal legend and an unframed map. Reading guidance and source notes move below the map, with no masthead, sidebar, or decorative rules. The page background matches the map water color. Chart data and settings are unchanged.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/33-minimal-map-layout.png"><img src="images/33-minimal-map-layout.png" alt="Minimal Europe map page with a compact title, horizontal legend, matching background, and bottom notes" loading="lazy"></a>
+        <a class="download" href="images/33-minimal-map-layout.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Viewport-height map limit</h2>
+        <p>The map is limited to the browser window height minus 200 pixels, leaving room for the title and legend. The SVG scales to fit without clipping the map; notes remain below.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/34-viewport-height-map.png"><img src="images/34-viewport-height-map.png" alt="Europe map scaled to fit vertically beneath the title and legend" loading="lazy"></a>
+        <a class="download" href="images/34-viewport-height-map.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Configurable map height</h2>
+        <p>The map height limit is controlled by mapHeightOffset in config.js, now set to 25 pixels for a limit of 100vh - 25px. The SVG still scales without clipping; the title and legend remain above it.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/35-configurable-map-height.png"><img src="images/35-configurable-map-height.png" alt="Europe map with its configurable viewport height offset set to 25 pixels" loading="lazy"></a>
+        <a class="download" href="images/35-configurable-map-height.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Responsive left-hand information column</h2>
+        <p>At browser widths of 1000 pixels and above, the title, vertical legend, and notes sit to the left of the map. Narrower windows keep the stacked layout, shown in this capture. The configurable map height limit is unchanged.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/36-responsive-left-column.png"><img src="images/36-responsive-left-column.png" alt="Narrow-screen stacked variant of the responsive Europe map layout" loading="lazy"></a>
+        <a class="download" href="images/36-responsive-left-column.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Hovered pie above charts and borders</h2>
+        <p>Hovering over a country or its pie brings that pie above the other charts and country borders. Leaving restores the original population-based stacking order. Treemap behavior is unchanged. This capture uses a simulated pointer event over France.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/37-hovered-pie-on-top.png"><img src="images/37-hovered-pie-on-top.png" alt="Europe map with the hovered country pie brought above neighboring charts and borders" loading="lazy"></a>
+        <a class="download" href="images/37-hovered-pie-on-top.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Darker hovered pie outline</h2>
+        <p>The active pie gets a darker outer border, controlled by colors["pie-hover-border"] in config.js. Leaving restores the normal outline and stacking order. This capture uses a simulated pointer event over France.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/38-darker-hovered-pie-border.png"><img src="images/38-darker-hovered-pie-border.png" alt="Europe map with a darker outer border on the highlighted France pie" loading="lazy"></a>
+        <a class="download" href="images/38-darker-hovered-pie-border.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Configurable wider hover outline</h2>
+        <p>The darker hovered pie outline now uses pieHoverBorderWidth in config.js, set to 1 screen pixel. Normal outlines retain pieBorderWidth. This capture uses a simulated pointer event over France.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/39-wider-hovered-pie-border.png"><img src="images/39-wider-hovered-pie-border.png" alt="Europe map with a wider dark outline on the highlighted France pie" loading="lazy"></a>
+        <a class="download" href="images/39-wider-hovered-pie-border.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Styled country summary tooltip</h2>
+        <p>A floating card replaces slice-only native tooltips with the country, year, population, and colored rows for all four groups with counts and shares. It explains the religion total and Other grouping, follows the pointer, and stays within the window. This capture uses a simulated pointer event over France.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/40-country-summary-tooltip.png"><img src="images/40-country-summary-tooltip.png" alt="Europe map with a styled France tooltip showing population and all four religious groups" loading="lazy"></a>
+        <a class="download" href="images/40-country-summary-tooltip.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Compact country tooltip</h2>
+        <p>The tooltip is reduced to the country name and four group rows with abbreviated counts and shares. Millions use one decimal and mn; smaller counts use thousands or exact values below 1000. Year, totals, table headings, and explanatory notes are removed, with tighter spacing and 3-pixel corners. This capture uses a simulated pointer event over France.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/41-compact-country-tooltip.png"><img src="images/41-compact-country-tooltip.png" alt="Compact France tooltip showing four religious groups with abbreviated counts and shares" loading="lazy"></a>
+        <a class="download" href="images/41-compact-country-tooltip.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Tooltip mini bars and uniform millions</h2>
+        <p>Mini bars proportional to each group's share replace the colored dots. Every count now uses mn with one decimal place, including counts below a million. The compact layout is unchanged. This capture uses a simulated pointer event over France.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/42-tooltip-mini-bars.png"><img src="images/42-tooltip-mini-bars.png" alt="Compact France tooltip with mini share bars and all counts expressed in millions" loading="lazy"></a>
+        <a class="download" href="images/42-tooltip-mini-bars.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Tooltip ranked and scaled to largest group</h2>
+        <p>Tooltip rows now run from largest to smallest. The largest group's bar fills the track, with other bars scaled relative to it. Percentages still show shares of the country total, and pie slice and legend order are unchanged. This capture uses a simulated pointer event over France.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/43-ranked-tooltip-bars.png"><img src="images/43-ranked-tooltip-bars.png" alt="France tooltip ranked by group size with bars scaled to the largest group" loading="lazy"></a>
+        <a class="download" href="images/43-ranked-tooltip-bars.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Larger tooltip bars with percentage labels</h2>
+        <p>Larger bars carry percentage labels inside when the text fits, or immediately after the filled bar for smaller groups. Tooltip rows remain ranked by size, bars stay relative to the largest group, and counts still use mn. Very narrow windows put each bar below its name and count. This capture uses a simulated pointer event over France.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/44-larger-tooltip-bars.png"><img src="images/44-larger-tooltip-bars.png" alt="France tooltip with enlarged bars and percentages inside large bars or after small bars" loading="lazy"></a>
+        <a class="download" href="images/44-larger-tooltip-bars.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Aligned tooltip rows and contrasting bar text</h2>
+        <p>Rows now show right-aligned names, a 4-pixel gap, then bars and counts at the end. Percentages have no text background: inside labels use dark text on light fills and white text on dark fills. Small-bar labels remain after the fill. This capture uses a simulated pointer event over France.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/45-aligned-tooltip-labels.png"><img src="images/45-aligned-tooltip-labels.png" alt="France tooltip with right-aligned names, bars, end counts, and contrasting percentage text without badges" loading="lazy"></a>
+        <a class="download" href="images/45-aligned-tooltip-labels.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Content-sized configurable tooltip</h2>
+        <p>The name column fits its longest label without extra space, followed by a 10-pixel gap and bars. Tooltip spacing, sizes, border, shadow, and colors are editable under tooltip in config.js. Overflowing rows stack automatically in narrow windows. This capture uses a simulated pointer event over France.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/46-configurable-tooltip.png"><img src="images/46-configurable-tooltip.png" alt="Content-sized France tooltip with a longest-label name column and configurable 10-pixel gap" loading="lazy"></a>
+        <a class="download" href="images/46-configurable-tooltip.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Swiss-inspired Inter typography</h2>
+        <p>Inter replaces the system-font-first stack across the page, map labels, and tooltip. Semibold headings provide a cleaner Swiss-inspired hierarchy, with tabular tooltip numbers retained. Helvetica and Arial remain fallbacks. This capture uses a simulated pointer event over France.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/47-inter-typography.png"><img src="images/47-inter-typography.png" alt="Europe map tooltip with Swiss-inspired Inter typography and semibold headings" loading="lazy"></a>
+        <a class="download" href="images/47-inter-typography.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Lowered bar percentage labels</h2>
+        <p>Percentage labels move 2 pixels down for optical alignment with the bars. The offset is editable as tooltip.labelOffsetY in config.js; 0 restores mathematical centering. No other hover behavior changes. This capture uses a simulated pointer event over France.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/48-lowered-bar-labels.png"><img src="images/48-lowered-bar-labels.png" alt="France tooltip with percentage labels shifted two pixels down on the bars" loading="lazy"></a>
+        <a class="download" href="images/48-lowered-bar-labels.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Anchored tooltip and subtle hover transitions</h2>
+        <p>The tooltip stays beside the active chart instead of following the pointer, flipping and clamping at window edges. Country fill and pie outline colors transition over 120 milliseconds while stacking stays instant; reduced-motion preferences disable those transitions. Percentage labels move up 1 pixel, with tooltip.labelOffsetY now 1. This capture focuses on the tooltip using a simulated pointer event over France.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/49-anchored-tooltip-hover.png"><img src="images/49-anchored-tooltip-hover.png" alt="France tooltip after adding chart anchoring, subtle hover transitions, and a one-pixel label adjustment" loading="lazy"></a>
+        <a class="download" href="images/49-anchored-tooltip-hover.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Separate six-category denomination map</h2>
+        <p>A separate page uses data2.csv percentages for Catholic, Protestant, Orthodox, Muslim, Other, and Unaffiliated. Other includes other Christian and the remaining religious groups. Population-based pie sizes still use data.csv; the new tooltip shows percentages only. The original four-category map is preserved. This capture focuses on the France tooltip, using a simulated pointer event and temporarily framing the card for capture.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/50-denomination-map.png"><img src="images/50-denomination-map.png" alt="Six-category France tooltip on the separate European denomination map" loading="lazy"></a>
+        <a class="download" href="images/50-denomination-map.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Pink Catholic, red Orthodox, yellow Other</h2>
+        <p>The denomination copy now uses Catholic #fb88c0, Orthodox #f21031 (the original Other red), and Other #faf804. Protestant, Muslim, and Unaffiliated keep their colors. The original map's palette is unchanged. This capture focuses on the France tooltip, using a simulated pointer event and temporarily framing the card for capture.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/51-denomination-colors.png"><img src="images/51-denomination-colors.png" alt="France denomination tooltip with pink Catholic, red Orthodox, and yellow Other bars" loading="lazy"></a>
+        <a class="download" href="images/51-denomination-colors.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Before: fixed denomination slice order</h2>
+        <p>The denomination map before sorting slices. Every pie uses the same category order, regardless of each group's size. This actual map capture retains the current palette and population-based circle areas. The SVG is temporarily framed at 400 pixels wide for capture; page styling is restored afterward.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/52-denominations-before-sorting.png"><img src="images/52-denominations-before-sorting.png" alt="Denomination map before sorting pie slices by size" loading="lazy"></a>
+        <a class="download" href="images/52-denominations-before-sorting.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>After: largest denomination slices first</h2>
+        <p>Each denomination pie now runs clockwise from the top, largest slice to smallest. Category colors, circle areas, and legend order are unchanged; the original four-category map retains its fixed slice order. This actual map capture uses the same temporary 400-pixel SVG framing as the before image, restored afterward.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/53-denominations-sorted-slices.png"><img src="images/53-denominations-sorted-slices.png" alt="Denomination map with pie slices sorted largest to smallest" loading="lazy"></a>
+        <a class="download" href="images/53-denominations-sorted-slices.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Sorted denominations (current state)</h2>
+        <p>Current denomination map with sorted slices showing Catholic, Protestant, Orthodox, Muslim, Other, and Unaffiliated categories. This captures the map before color adjustments.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/54-current-denominations.png"><img src="images/54-current-denominations.png" alt="Denomination map with sorted slices" loading="lazy"></a>
+        <a class="download" href="images/54-current-denominations.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Swapped Orthodox and Protestant colors</h2>
+        <p>Orthodox and Protestant colors have been swapped. Protestant is now blue (#91b2ed), and Orthodox is now pink (#fb88c0). All other colors remain unchanged. The sorted slice order is preserved.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/55-swapped-orthodox-protestant.png"><img src="images/55-swapped-orthodox-protestant.png" alt="Denomination map with swapped Orthodox and Protestant colors" loading="lazy"></a>
+        <a class="download" href="images/55-swapped-orthodox-protestant.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Denomination treemap variant</h2>
+        <p>A new treemap variant of the denomination map shows each country as a square sized by population. Within each treemap, rectangles represent religious percentages for Catholic, Protestant, Orthodox, Muslim, Other, and Unaffiliated, colored by category and sized proportionally to their share. The same click-to-show tooltip interaction is supported on mobile and desktop. All six denomination categories are displayed with the same colors as the pie version.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/56-denomination-treemap.png"><img src="images/56-denomination-treemap.png" alt="Denomination treemap showing religious percentages as proportional rectangles within population-sized squares" loading="lazy"></a>
+        <a class="download" href="images/56-denomination-treemap.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Treemap collision spacing (force-directed)</h2>
+        <p>Applied D3.js force-directed simulation with collision detection to prevent overlapping treemaps. Each treemap now maintains a 2-pixel gap from neighboring treemaps while anchored to its original country centroid position. The collision forces push adjacent treemaps slightly apart while springs try to restore their original geographic positions, creating a balanced layout with improved visibility of densely-clustered countries.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/57-denomination-treemap-spaced.png"><img src="images/57-denomination-treemap-spaced.png" alt="Denomination treemap with collision-based spacing to prevent overlaps" loading="lazy"></a>
+        <a class="download" href="images/57-denomination-treemap-spaced.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Treemap collision spacing improved (8px gap, optimized)</h2>
+        <p>Enhanced collision detection with 8-pixel minimum gap and optimized force parameters. The collision simulation uses moderate force strength (0.25) and 1000 iterations for a balanced layout that reduces overlap while maintaining geographic fidelity. Treemap positions are now correctly synchronized with collision simulation results, ensuring all treemaps are positioned within their collision boundaries. This creates subtle spacing in dense regions like central Europe without distorting the geographic distribution.</p>
+        <p class="metadata">Actual capture: December 8, 2026</p>
+        <a href="images/59-treemap-improved-collision.png"><img src="images/59-treemap-improved-collision.png" alt="Denomination treemap with optimized 8px collision spacing" loading="lazy"></a>
+        <a class="download" href="images/59-treemap-improved-collision.png" download>Download PNG</a>
       </article>
       </div>
     </main>

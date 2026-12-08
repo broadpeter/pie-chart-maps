@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Europe | Religion treemap map</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap">
     <link rel="stylesheet" href="style.css">
     <script defer src="config.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
@@ -13,29 +16,17 @@
   <body>
     <main>
       <header class="page-header">
-        <div class="masthead">
-          <span>European atlas</span>
-          <span>Population &amp; belief / 02</span>
-        </div>
         <h1>Europe</h1>
         <p class="subtitle">Religion &amp; population / Treemaps</p>
       </header>
       <section class="atlas-layout" aria-label="Religion and population treemap map">
         <aside class="map-key">
-          <h2>Religious affiliation</h2>
           <ul id="religion-legend" aria-label="Religion color legend"></ul>
-          <div class="reading-guide">
-            <h2>Reading the map</h2>
-            <p>Square area represents total population. Rectangles show each country's religious composition.</p>
-            <p>Hover over a country or its treemap to highlight the country. Hover over a rectangle for counts and shares.</p>
-            <p><a href="index.html">View the original pie map</a></p>
-          </div>
-          <p class="scope-label">Portugal to the Black Sea<br>Conic conformal projection</p>
         </aside>
         <figure class="map-panel">
           <div class="map-container">
+            <span id="map-title" hidden>Map of Europe with proportional treemaps</span>
             <svg id="map" data-chart="treemap" viewBox="0 0 960 740" role="img" aria-labelledby="map-title map-description">
-              <title id="map-title">Map of Europe with proportional treemaps</title>
               <desc id="map-description">A Europe-centered conic conformal map cropped from Portugal to the eastern Black Sea, including the UK and Ireland but excluding Iceland, Malta, and Cyprus. Square treemap area is proportional to total country population; rectangles show Christian, Muslim, Other, and Unaffiliated shares. Treemaps sit at the centroids of visible country shapes, with smaller charts on top. Countries without CSV data, and Georgia, Armenia, Azerbaijan, and Iran, have outlines only. Russia and Turkey are shown within the European map view.</desc>
             </svg>
             <p id="status" role="status">Loading map...</p>
@@ -44,21 +35,28 @@
         </figure>
       </section>
       <footer class="page-footer">
+        <h2>Notes</h2>
         <section>
-          <h2>Data &amp; method</h2>
+          <p>Square area represents total population. Rectangles show each country's religious composition.
+            Hover over a country or its treemap to highlight the country and see mini share bars,
+            counts in millions (mn), and percentages for all four groups.
+            Rows run largest first; bars are relative to the largest group,
+            with percentages inside larger bars and after smaller ones. Label contrast follows the bar color.
+            Tooltip spacing, sizes, and colors can be edited in config.js.
+            The tooltip stays beside the active treemap, flipping at window edges.
+            <a href="index.html">View the original pie map</a>.</p>
           <p>Population and religion counts: supplied <a href="data.csv">CSV</a>.
             Other combines Buddhists, Hindus, Jews, and Other_religions.
             Shares use summed religion counts, which may differ slightly from population totals due to rounding.</p>
         </section>
         <section>
-          <h2>Geographic scope</h2>
           <p>Square area uses total country populations, including transcontinental countries.
             Each square has the same area as its circle in the original map; sizing uses maxPieRadius in the shared configuration.
             Charts sit at the centroids of visible country shapes. The crop includes the UK and Ireland,
-            but excludes Iceland, Malta, and Cyprus. Georgia, Armenia, Azerbaijan, and Iran provide context outlines only.</p>
+            but excludes Iceland, Malta, and Cyprus. Georgia, Armenia, Azerbaijan, and Iran provide context outlines only.
+            Conic conformal projection, cropped from Portugal to the Black Sea.</p>
         </section>
         <section>
-          <h2>Sources &amp; boundaries</h2>
           <p>Made with D3. Boundaries: <a href="https://www.naturalearthdata.com/">Natural Earth</a>
             via <a href="https://github.com/topojson/world-atlas">World Atlas</a>.
             A geographic overview, not a statement on disputed borders.</p>

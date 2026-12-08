@@ -11,10 +11,26 @@ const europeanCountries = new Set([
 
 const excludedIslandCountries = new Set(["Iceland", "Malta", "Cyprus", "N. Cyprus"]);
 
+const countryInitials = {
+  "008": "Alb", "020": "And", "040": "Aut", "056": "Bel", "070": "BiH",
+  "100": "Bul", "112": "Blr", "191": "Cro", "196": "Cyp", "203": "Cze",
+  "208": "Den", "233": "Est", "246": "Fin", "250": "Fra", "276": "Ger",
+  "300": "Gre", "336": "Vat", "348": "Hun", "352": "Ice", "372": "Irl",
+  "380": "Ita", "412": "Kos", "428": "Lat", "438": "Lie", "440": "Lit",
+  "442": "Lux", "470": "Mlt", "492": "Mon", "498": "Mda", "499": "Mne",
+  "528": "Ned", "578": "Nor", "616": "Pol", "620": "Por", "642": "Rou",
+  "643": "Rus", "674": "SMr", "688": "Srb", "703": "Svk", "705": "Slo",
+  "724": "Esp", "752": "Swe", "756": "Sui", "792": "Tur", "804": "Ukr",
+  "807": "MKd", "826": "Gbr",
+};
+
 // Georgia, Armenia, Azerbaijan, and Iran provide context outlines only.
 const contextCountries = new Set(["268", "051", "031", "364"]);
 
-const religionCategoryNames = ["Christian", "Muslim", "Other", "Unaffiliated"];
+const isDenominationMap = document.querySelector("#map").dataset.religionGroups === "denominations";
+const religionCategoryNames = isDenominationMap ?
+  ["Catholic", "Protestant", "Orthodox", "Muslim", "Other", "Unaffiliated"] :
+  ["Christian", "Muslim", "Other", "Unaffiliated"];
 
 const religionColumns = [
   "Christians", "Muslims", "Religiously_unaffiliated",
@@ -23,16 +39,20 @@ const religionColumns = [
 
 function applyMapConfig() {
   if (typeof mapConfig === "undefined" || mapConfig === null ||
-      !mapConfig.colors || !mapConfig.religionColors || !mapConfig.crop) {
-    throw new Error("config.js must define mapConfig with colors, religionColors, and crop settings.");
+      !mapConfig.colors || !mapConfig.religionColors || !mapConfig.crop ||
+      !mapConfig.tooltip || !mapConfig.tooltip.colors) {
+    throw new Error("config.js must define mapConfig with colors, religionColors, crop, and tooltip settings.");
   }
   if (!["dark", "light"].includes(mapConfig.colorScheme)) {
     throw new Error("config.js colorScheme must be dark or light.");
   }
+  if (typeof mapConfig.showCountryLabels !== "boolean") {
+    throw new Error("config.js showCountryLabels must be true or false.");
+  }
   const colorProperties = [
     "page-background", "text-color", "muted-text", "water-color",
     "country-fill", "country-border", "country-hover", "frame-border", "pie-border",
-    "slice-border",
+    "slice-border", "pie-hover-border",
   ];
   for (const name of colorProperties) {
     const color = mapConfig.colors[name];
@@ -43,13 +63,40 @@ function applyMapConfig() {
   for (const name of religionCategoryNames) {
     const color = mapConfig.religionColors[name];
     if (typeof color !== "string" || !CSS.supports("color", color)) {
-      throw new Error(`Invalid religionColors.${name} in config.js.`);
+      throw new Error(`Invalid religionColors.${name} in ${isDenominationMap ? "denominations.js" : "config.js"}.`);
     }
+  }
+  const tooltipPositiveLengths = ["barWidth", "barHeight", "fontSize", "headingFontSize", "labelFontSize"];
+  const tooltipLengths = [
+    ...tooltipPositiveLengths, "nameBarGap", "barCountGap", "padding", "rowPadding",
+    "borderWidth", "borderRadius", "labelInset", "labelOffsetY", "pointerGap",
+  ];
+  for (const name of tooltipLengths) {
+    const value = mapConfig.tooltip[name];
+    const positive = tooltipPositiveLengths.includes(name);
+    if (!Number.isFinite(value) || value < 0 || (positive && value === 0)) {
+      throw new Error(`config.js tooltip.${name} must be ${positive ? "a positive" : "a nonnegative"} number.`);
+    }
+  }
+  const tooltipColors = [
+    "background", "text", "muted-text", "border", "bar-track", "light-bar-text", "dark-bar-text",
+  ];
+  for (const name of tooltipColors) {
+    const color = mapConfig.tooltip.colors[name];
+    if (typeof color !== "string" || !CSS.supports("color", color)) {
+      throw new Error(`Invalid tooltip.colors.${name} in config.js.`);
+    }
+  }
+  if (typeof mapConfig.tooltip.shadow !== "string" || !CSS.supports("box-shadow", mapConfig.tooltip.shadow)) {
+    throw new Error("Invalid tooltip.shadow in config.js.");
   }
   if (!Number.isFinite(mapConfig.maxPieRadius) || mapConfig.maxPieRadius <= 0) {
     throw new Error("config.js maxPieRadius must be a positive number.");
   }
-  for (const name of ["countryBorderWidth", "pieBorderWidth", "sliceBorderWidth"]) {
+  for (const name of [
+    "countryBorderWidth", "pieBorderWidth", "pieHoverBorderWidth",
+    "sliceBorderWidth", "labelOutlineWidth", "mapHeightOffset",
+  ]) {
     if (!Number.isFinite(mapConfig[name]) || mapConfig[name] < 0) {
       throw new Error(`config.js ${name} must be a nonnegative number.`);
     }
@@ -76,7 +123,18 @@ function applyMapConfig() {
   document.documentElement.style.setProperty("--color-scheme", mapConfig.colorScheme);
   document.documentElement.style.setProperty("--country-border-width", mapConfig.countryBorderWidth);
   document.documentElement.style.setProperty("--pie-border-width", mapConfig.pieBorderWidth);
+  document.documentElement.style.setProperty("--pie-hover-border-width", mapConfig.pieHoverBorderWidth);
   document.documentElement.style.setProperty("--slice-border-width", mapConfig.sliceBorderWidth);
+  document.documentElement.style.setProperty("--label-outline-width", mapConfig.labelOutlineWidth);
+  document.documentElement.style.setProperty("--map-height-offset", `${mapConfig.mapHeightOffset}px`);
+  for (const name of tooltipLengths) {
+    const property = name.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
+    document.documentElement.style.setProperty(`--tooltip-${property}`, `${mapConfig.tooltip[name]}px`);
+  }
+  for (const name of tooltipColors) {
+    document.documentElement.style.setProperty(`--tooltip-${name}`, mapConfig.tooltip.colors[name]);
+  }
+  document.documentElement.style.setProperty("--tooltip-shadow", mapConfig.tooltip.shadow);
 }
 
 function parseReligionData(text) {
@@ -163,7 +221,9 @@ async function drawMap() {
       d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json"),
       d3.text("data.csv"),
     ]);
-    const religionData = parseReligionData(csv);
+    const populationData = parseReligionData(csv);
+    const religionData = isDenominationMap ?
+      parseDenominationData(await d3.text("data2.csv"), populationData) : populationData;
     const allCountries = topojson.feature(world, world.objects.countries).features
       .filter(country =>
         europeanCountries.has(String(country.id)) ||
@@ -208,9 +268,19 @@ async function drawMap() {
       document.querySelector("#data-note").textContent =
         `No CSV data for ${missingCountries.join(", ")}. Outlines only; no ${isTreemap ? "treemaps" : "pie charts"}.`;
     }
+    const missingPopulation = populationCountries
+      .filter(country => religionData.has(countryCode(country)) &&
+        !(religionData.get(countryCode(country)).population > 0))
+      .map(country => country.properties.name);
+    if (missingPopulation.length) {
+      console.warn("No data.csv population for:", missingPopulation.join(", "));
+      document.querySelector("#data-note").textContent +=
+        ` No data.csv population for ${missingPopulation.join(", ")}. Outlines only.`;
+    }
 
     const populations = populationCountries
-      .filter(country => religionData.has(countryCode(country)))
+      .filter(country => religionData.has(countryCode(country)) &&
+        religionData.get(countryCode(country)).population > 0)
       .map(country => {
         const data = religionData.get(countryCode(country));
         const center = path.centroid(country);
@@ -220,7 +290,9 @@ async function drawMap() {
         return { ...data, code: countryCode(country), center };
       });
     if (!populations.length) {
-      throw new Error("No CSV country rows match this map view.");
+      throw new Error(isDenominationMap ?
+        "No countries have both data2.csv shares and data.csv population in this map view." :
+        "No CSV country rows match this map view.");
     }
     const radius = d3.scaleSqrt()
       .domain([0, d3.max(populations, country => country.population)])
@@ -228,7 +300,11 @@ async function drawMap() {
     const formatPopulation = d3.format(",.3~f");
     const formatCount = d3.format(",d");
     const formatShare = d3.format(".1%");
-    const pie = d3.pie().sort(null).value(category => category.count);
+    const formatMillions = d3.format(".1f");
+    const formatTooltipCount = count => `${formatMillions(count / 1e6)} mn`;
+    const pie = d3.pie()
+      .sortValues(isDenominationMap ? d3.descending : null)
+      .value(category => category.count);
     const arc = d3.arc()
       .innerRadius(0)
       .outerRadius(slice => radius(slice.data.population));
@@ -240,8 +316,8 @@ async function drawMap() {
       .join("path")
       .attr("class", "country")
       .attr("d", path);
-    countryShapes.append("title")
-      .text(country => {
+    countryShapes
+      .attr("aria-label", country => {
         const name = country.properties.name;
         if (contextCountries.has(countryCode(country))) {
           return `${name} (context outline)`;
@@ -255,24 +331,266 @@ async function drawMap() {
       .data(populations.sort((a, b) => b.population - a.population))
       .join("g")
       .attr("class", isTreemap ? "country-treemap" : "country-pie")
-      .attr("transform", country => `translate(${country.center[0]}, ${country.center[1]})`);
+      .attr("aria-label", country => isDenominationMap ? country.name : `${country.name} (${country.year})`);
 
-    function highlightCountry(code) {
-      countryShapes.classed("is-highlighted", country => countryCode(country) === code);
+    // Apply collision/force simulation for treemaps to prevent overlaps
+    if (isTreemap) {
+      const minGap = 8;
+      const simulationNodes = populations.map(country => ({
+        ...country,
+        x: country.center[0],
+        y: country.center[1],
+        r: Math.sqrt(Math.PI) * radius(country.population) / 2 + minGap,
+      }));
+
+      const simulation = d3.forceSimulation(simulationNodes)
+        .force("collide", d3.forceCollide(d => d.r))
+        .force("x", d3.forceX(d => d.center[0]).strength(0.25))
+        .force("y", d3.forceY(d => d.center[1]).strength(0.25))
+        .velocityDecay(0.35)
+        .alpha(1)
+        .alphaDecay(0.018)
+        .stop();
+
+      for (let i = 0; i < 1000; ++i) simulation.tick();
+
+      // Update populations array with new positions from collision simulation
+      simulationNodes.forEach((node, index) => {
+        populations[index].center = [node.x, node.y];
+      });
+
+      // Debug: Add faint outlines showing collision boundaries
+      if (mapConfig.showDebugCollisionCircles) {
+        d3.select("#map").append("g").attr("id", "collision-debug")
+          .selectAll("circle")
+          .data(simulationNodes)
+          .join("circle")
+          .attr("cx", d => d.x)
+          .attr("cy", d => d.y)
+          .attr("r", d => d.r)
+          .attr("fill", "none")
+          .attr("stroke", "#ff6b6b")
+          .attr("stroke-width", 1)
+          .attr("opacity", 0.6)
+          .attr("pointer-events", "none");
+      }
     }
 
-    countryShapes
-      .on("pointerenter", (_, country) => highlightCountry(countryCode(country)))
-      .on("pointerleave", () => highlightCountry(null));
-    countryCharts
-      .on("pointerenter", (_, country) => highlightCountry(country.code))
-      .on("pointerleave", () => highlightCountry(null));
+    countryCharts.attr("transform", country => `translate(${country.center[0]}, ${country.center[1]})`);
+
+    const tooltip = d3.select("body").append("div")
+      .attr("id", "country-tooltip")
+      .attr("class", "map-tooltip")
+      .attr("role", "tooltip")
+      .property("hidden", true);
+
+    const colorCanvas = document.createElement("canvas");
+    colorCanvas.width = colorCanvas.height = 1;
+    colorCanvas.style.colorScheme = mapConfig.colorScheme;
+    const colorContext = colorCanvas.getContext("2d", { willReadFrequently: true });
+    if (!colorContext) {
+      throw new Error("Unable to calculate tooltip label contrast.");
+    }
+
+    function tooltipLabelColor(fill) {
+      colorContext.clearRect(0, 0, 1, 1);
+      colorContext.fillStyle = "Canvas";
+      colorContext.fillRect(0, 0, 1, 1);
+      // Composite native CSS colors, including transparency, before measuring contrast.
+      for (const element of [document.documentElement, tooltip.node(), fill.parentElement, fill]) {
+        colorContext.fillStyle = getComputedStyle(element).backgroundColor;
+        colorContext.fillRect(0, 0, 1, 1);
+      }
+      const channels = [...colorContext.getImageData(0, 0, 1, 1).data].slice(0, 3)
+        .map(value => {
+          const channel = value / 255;
+          return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+        });
+      const luminance = channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+      return mapConfig.tooltip.colors[luminance > 0.179 ? "light-bar-text" : "dark-bar-text"];
+    }
+
+    function updateTooltip(code) {
+      tooltip.selectAll("*").remove();
+      tooltip.classed("is-stacked", false);
+      tooltip.property("hidden", code === null);
+      d3.select("#map").attr("aria-describedby", code === null ? null : "country-tooltip");
+      if (code === null) return;
+
+      const country = religionData.get(code);
+      const shape = countries.find(country => countryCode(country) === code);
+      const heading = tooltip.append("div").attr("class", "tooltip-heading");
+      heading.append("h2").text(country ? country.name : shape.properties.name);
+      if (!country) {
+        tooltip.append("p").attr("class", "tooltip-empty")
+          .text(contextCountries.has(code) ?
+            "Context outline only. No population or religion data supplied." :
+            "No population or religion data supplied in the CSV.");
+        return;
+      }
+
+      const categories = categoriesFor(country).sort((a, b) => b.count - a.count);
+      const largestCount = categories[0].count;
+      const table = tooltip.append("table");
+      const rows = table.append("tbody").selectAll("tr")
+        .data(categories).join("tr");
+      rows.append("th").attr("scope", "row").text(category => category.name);
+      const bars = rows.append("td").attr("class", "tooltip-bar-cell")
+        .append("span").attr("class", "tooltip-bar");
+      bars.append("span").attr("class", "tooltip-bar-fill")
+        .attr("aria-hidden", "true")
+        .style("background-color", category => category.color)
+        .style("width", category => `${category.count / largestCount * 100}%`);
+      bars.append("span").attr("class", "tooltip-bar-label")
+        .text(category => formatShare(category.share));
+      if (!isDenominationMap) {
+        rows.append("td").attr("class", "tooltip-count").text(category => formatTooltipCount(category.count));
+      }
+      const nameWidth = d3.max(rows.select("th").nodes(), name => {
+        const range = document.createRange();
+        range.selectNodeContents(name);
+        return range.getBoundingClientRect().width;
+      });
+      tooltip.style("--tooltip-name-width", `${nameWidth}px`);
+      tooltip.classed("is-stacked", tooltip.node().scrollWidth > tooltip.node().clientWidth + 1);
+      function layoutBarLabels() {
+        bars.style("margin-right", null);
+        let overflow = 0;
+        bars.each(function() {
+          const fill = this.querySelector(".tooltip-bar-fill");
+          const fillWidth = fill.getBoundingClientRect().width;
+          const label = this.querySelector(".tooltip-bar-label");
+          const labelWidth = label.getBoundingClientRect().width;
+          const inset = mapConfig.tooltip.labelInset;
+          const fitsInside = fillWidth >= labelWidth + inset * 2;
+          const left = fitsInside ? fillWidth - labelWidth - inset : fillWidth + inset;
+          d3.select(label).classed("is-inside", fitsInside)
+            .style("left", `${left}px`)
+            .style("color", fitsInside ? tooltipLabelColor(fill) : null);
+          overflow = Math.max(overflow, left + labelWidth - this.getBoundingClientRect().width);
+        });
+        bars.style("margin-right", `${overflow}px`);
+      }
+      layoutBarLabels();
+      if (!tooltip.classed("is-stacked") && tooltip.node().scrollWidth > tooltip.node().clientWidth + 1) {
+        tooltip.classed("is-stacked", true);
+        layoutBarLabels();
+      }
+    }
+
+    function positionTooltip(event) {
+      if (tooltip.property("hidden")) return;
+      const { width, height } = tooltip.node().getBoundingClientRect();
+      const gap = mapConfig.tooltip.pointerGap;
+      const inset = 12;
+      const chart = countryCharts.filter(country => country.code === highlightedCode).node();
+      const anchor = chart ? chart.getBoundingClientRect() : null;
+      let left = (anchor ? anchor.right : event.clientX) + gap;
+      let top = anchor ? anchor.top + (anchor.height - height) / 2 : event.clientY + gap;
+      if (left + width > window.innerWidth - inset) {
+        left = (anchor ? anchor.left : event.clientX) - gap - width;
+      }
+      if (!anchor && top + height > window.innerHeight - inset) top = event.clientY - gap - height;
+      tooltip.style("left", `${Math.max(inset, Math.min(left, window.innerWidth - width - inset))}px`)
+        .style("top", `${Math.max(inset, Math.min(top, window.innerHeight - height - inset))}px`);
+    }
+
+    let raisedChart = null;
+    let highlightedCode = null;
+
+    function moveChart(node, parent, next) {
+      if (typeof parent.moveBefore === "function") {
+        parent.moveBefore(node, next);
+      } else {
+        parent.insertBefore(node, next);
+        // Traditional reparenting resets SVG styles; establish the stroke before toggling hover.
+        getComputedStyle(node.querySelector(".pie-outline")).stroke;
+      }
+    }
+
+    function highlightCountry(code) {
+      if (code === highlightedCode) return;
+      highlightedCode = code;
+      updateTooltip(code);
+      countryShapes.classed("is-highlighted", country => countryCode(country) === code);
+      if (isTreemap) return;
+      if (raisedChart) {
+        moveChart(raisedChart.node, raisedChart.parent, raisedChart.next);
+        raisedChart = null;
+      }
+      const chart = countryCharts.filter(country => country.code === code).node();
+      if (chart) {
+        raisedChart = {
+          node: chart,
+          parent: chart.parentNode,
+          next: chart.nextSibling,
+        };
+        // Move only the active pie above the borders, not the whole chart layer.
+        moveChart(chart, document.querySelector("#map"), null);
+      }
+      countryCharts.classed("is-highlighted", country => country.code === code);
+    }
+
+    let clickableTooltipActive = false;
+
+    // Delegation keeps hover stable when the active pie changes SVG parents.
+    d3.select("#map")
+      .on("pointermove", event => {
+        if (clickableTooltipActive) return;
+        const chart = event.target.closest(".country-pie, .country-treemap");
+        const country = event.target.closest(".country");
+        highlightCountry(chart ? chart.__data__.code :
+          country ? countryCode(country.__data__) : null);
+        positionTooltip(event);
+      })
+      .on("pointerleave", () => {
+        if (clickableTooltipActive) return;
+        highlightCountry(null);
+      })
+      .on("click", event => {
+        const chart = event.target.closest(".country-pie, .country-treemap");
+        const country = event.target.closest(".country");
+        const code = chart ? chart.__data__.code :
+          country ? countryCode(country.__data__) : null;
+        
+        if (code && code === highlightedCode) {
+          highlightCountry(null);
+          clickableTooltipActive = false;
+        } else if (code) {
+          highlightCountry(code);
+          clickableTooltipActive = true;
+          positionTooltip(event);
+        }
+        event.stopPropagation();
+      });
+    
+    d3.select("body").on("click", event => {
+      if (clickableTooltipActive && !event.target.closest("#map, #country-tooltip")) {
+        highlightCountry(null);
+        clickableTooltipActive = false;
+      }
+    });
+    
+    d3.select(window).on("scroll.map-tooltip resize.map-tooltip", () => {
+      if (clickableTooltipActive) return;
+      highlightCountry(null);
+    });
+    d3.select(document.fonts).on("loadingdone.map-tooltip", () => {
+      if (clickableTooltipActive) return;
+      highlightCountry(null);
+    });
+    d3.select(document).on("keydown.map-tooltip", event => {
+      if (event.key === "Escape") {
+        highlightCountry(null);
+        clickableTooltipActive = false;
+      }
+    });
 
     function categoriesFor(country) {
       return religionCategories.map((category, index) => ({
         ...category,
         count: country.values[index],
-        share: country.values[index] / country.total,
+        share: country.values[index] / (isDenominationMap ? 100 : country.total),
         population: country.population,
         country: country.name,
         year: country.year,
@@ -319,11 +637,11 @@ async function drawMap() {
     segments
       .attr("class", "population-slice")
       .attr("fill", slice => slice.data.color)
-      .append("title")
-      .text(slice =>
+      .attr("aria-label", slice => isDenominationMap ?
+        `${slice.data.country}: ${slice.data.name} ${formatShare(slice.data.share)}` :
         `${slice.data.country} (${slice.data.year}): ${slice.data.name} ${formatShare(slice.data.share)}\n` +
-        `${formatCount(slice.data.count)} people\n` +
-        `Total population: ${formatPopulation(slice.data.population)} million`
+          `${formatCount(slice.data.count)} people\n` +
+          `Total population: ${formatPopulation(slice.data.population)} million`
       );
 
     const displayedNames = new Set(countries.map(country => country.properties.name));
@@ -341,6 +659,22 @@ async function drawMap() {
       .attr("aria-hidden", "true")
       .attr("d", path);
 
+    if (!isTreemap && mapConfig.showCountryLabels) {
+      d3.select("#map")
+        .append("g")
+        .attr("class", "country-labels")
+        .attr("aria-hidden", "true")
+        .selectAll("text")
+        .data(populations)
+        .join("text")
+        .attr("class", "country-label")
+        .attr("x", country => country.center[0] +
+          (radius(country.population) < 16 ? radius(country.population) + 4 : 0))
+        .attr("y", country => country.center[1])
+        .attr("text-anchor", country => radius(country.population) < 16 ? "start" : "middle")
+        .text(country => countryInitials[country.code]);
+    }
+
     const religionLegend = d3.select("#religion-legend")
       .selectAll("li")
       .data(religionCategories)
@@ -356,6 +690,7 @@ async function drawMap() {
         .attr("fill", category => category.color);
     } else {
       legendSwatches.append("path")
+        .attr("class", "population-slice")
         .attr("transform", "translate(2, 7)")
         .attr("d", d3.arc().innerRadius(0).outerRadius(20)
           .startAngle(Math.PI / 2 - Math.PI / 12)
@@ -368,7 +703,8 @@ async function drawMap() {
   } catch (error) {
     console.error("Unable to render the Europe map:", error);
     status.textContent = `Unable to load the map: ${error.message} ` +
-      "Check config.js, data.csv, and your connection. Open this page through a local HTTP server, not file://.";
+      `Check config.js, ${isDenominationMap ? "denominations.js, data2.csv, " : ""}data.csv, and your connection. ` +
+      "Open this page through a local HTTP server, not file://.";
   }
 }
 
