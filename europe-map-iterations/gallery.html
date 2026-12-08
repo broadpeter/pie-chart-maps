@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Europe map - iteration gallery</title>
+    <style>
+      body { margin: 0; padding: 32px 20px; font-family: system-ui, sans-serif; color: #243445; background: #f6f8fa; }
+      main { max-width: 1400px; margin: auto; }
+      h1 { margin-top: 0; }
+      .notice { max-width: 900px; line-height: 1.6; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; margin-top: 28px; }
+      article { background: white; border: 1px solid #d6e1e8; border-radius: 10px; padding: 20px; }
+      article h2 { font-size: 20px; margin-top: 0; }
+      article p { line-height: 1.5; }
+      img { display: block; width: 100%; height: auto; border: 1px solid #e5e9ed; }
+      .metadata { font-size: 12px; color: #5d6c7b; }
+      .download { display: inline-block; margin-top: 14px; color: #246397; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Europe map: twenty-nine stages</h1>
+      <p class="notice"><strong>Stages 1-9 are reconstructed; stages 10 onward are actual captures.</strong>
+        The first nine pages were recreated by replaying the successful edits recorded in this conversation, then captured
+        with a consistent 1200-pixel page layout, uniformly scaled to fit complete captures.
+        Earlier chat screenshots used different viewport sizes.
+        Hover states are not reproduced. Reconstruction did not change the working map.
+        From stage 10 onward, screenshots are captured after each visual change and added here.</p>
+      <p class="notice">Each image opens at full size and can be downloaded below.
+        The early stages use illustrative populations and fictional religious shares;
+        stages 8 onward use the supplied 2020 CSV. Questions and confirmations are not separate stages.
+        Configuration changes may be recorded even when the appearance is unchanged.</p>
+      <div class="grid">
+      <article>
+        <h2>Outline and borders</h2>
+        <p>Original Mercator Europe view, without population symbols.</p>
+        <p class="metadata">Historical edit: 20:27:44 UTC, December 7, 2026</p>
+        <a href="images/01-outline.png"><img src="images/01-outline.png" alt="Outline and borders" loading="lazy"></a>
+        <a class="download" href="images/01-outline.png" download>Download PNG</a>
+      </article>
+
+      <article>
+        <h2>Population circles at capitals</h2>
+        <p>Illustrative populations; circle area proportional to population, anchored at capitals.</p>
+        <p class="metadata">Historical edit: 20:29:20 UTC, December 7, 2026</p>
+        <a href="images/02-capital-circles.png"><img src="images/02-capital-circles.png" alt="Population circles at capitals" loading="lazy"></a>
+        <a class="download" href="images/02-capital-circles.png" download>Download PNG</a>
+      </article>
+
+      <article>
+        <h2>Population circles at country centers</h2>
+        <p>Circles moved to the centroids of visible country shapes; smaller circles remain on top.</p>
+        <p class="metadata">Historical edit: 20:31:02 UTC, December 7, 2026</p>
+        <a href="images/03-centered-circles.png"><img src="images/03-centered-circles.png" alt="Population circles at country centers" loading="lazy"></a>
+        <a class="download" href="images/03-centered-circles.png" download>Download PNG</a>
+      </article>
+
+      <article>
+        <h2>First religion pie charts</h2>
+        <p>Six fictional religious categories, with slice borders and slight transparency.</p>
+        <p class="metadata">Historical edit: 20:33:23 UTC, December 7, 2026</p>
+        <a href="images/04-denomination-pies.png"><img src="images/04-denomination-pies.png" alt="First religion pie charts" loading="lazy"></a>
+        <a class="download" href="images/04-denomination-pies.png" download>Download PNG</a>
+      </article>
+
+      <article>
+        <h2>Opaque, borderless pie charts</h2>
+        <p>Slice borders and transparency removed; original chart sizes retained.</p>
+        <p class="metadata">Historical edit: 20:34:07 UTC, December 7, 2026</p>
+        <a href="images/05-borderless-pies.png"><img src="images/05-borderless-pies.png" alt="Opaque, borderless pie charts" loading="lazy"></a>
+        <a class="download" href="images/05-borderless-pies.png" download>Download PNG</a>
+      </article>
+
+      <article>
+        <h2>Larger pie charts</h2>
+        <p>Chart diameters increased by 50%; Mercator projection and size legend retained.</p>
+        <p class="metadata">Historical edit: 20:34:46 UTC, December 7, 2026</p>
+        <a href="images/06-larger-pies.png"><img src="images/06-larger-pies.png" alt="Larger pie charts" loading="lazy"></a>
+        <a class="download" href="images/06-larger-pies.png" download>Download PNG</a>
+      </article>
+
+      <article>
+        <h2>Cropped conic projection</h2>
+        <p>Europe-centered conic conformal view; UK and Ireland retained, Iceland, Malta, and Cyprus excluded.</p>
+        <p class="metadata">Historical edit: 20:40:50 UTC, December 7, 2026</p>
+        <a href="images/07-cropped-conic.png"><img src="images/07-cropped-conic.png" alt="Cropped conic projection" loading="lazy"></a>
+        <a class="download" href="images/07-cropped-conic.png" download>Download PNG</a>
+      </article>
+
+      <article>
+        <h2>CSV data and four religious groups</h2>
+        <p>2020 CSV populations and counts; Christian, Muslim, Unaffiliated, and Other. Missing countries have outlines only.</p>
+        <p class="metadata">Historical edit: 20:45:04 UTC, December 7, 2026</p>
+        <a href="images/08-csv-four-groups.png"><img src="images/08-csv-four-groups.png" alt="CSV data and four religious groups" loading="lazy"></a>
+        <a class="download" href="images/08-csv-four-groups.png" download>Download PNG</a>
+      </article>
+
+      <article>
+        <h2>Size legend removed</h2>
+        <p>CSV-based pie charts and religion color legend, without the population size legend.</p>
+        <p class="metadata">Historical edit: 20:46:46 UTC, December 7, 2026</p>
+        <a href="images/09-csv-no-size-legend.png"><img src="images/09-csv-no-size-legend.png" alt="Size legend removed" loading="lazy"></a>
+        <a class="download" href="images/09-csv-no-size-legend.png" download>Download PNG</a>
+      </article>
+
+      <article>
+        <h2>Dark mode</h2>
+        <p>Dark page and map backgrounds, lighter text and country borders. Pie colors, population sizing, and chart behavior unchanged.</p>
+        <p class="metadata">Actual capture: 21:12 UTC, December 7, 2026</p>
+        <a href="images/10-dark-mode.png"><img src="images/10-dark-mode.png" alt="Dark-mode Europe religion map" loading="lazy"></a>
+        <a class="download" href="images/10-dark-mode.png" download>Download PNG</a>
+      </article>
+
+      <article>
+        <h2>Higher-contrast pie colors</h2>
+        <p>Brighter orange for Christian, blue for Muslim, pale gray for Unaffiliated, and pink for Other. Every slice color exceeds 5:1 contrast against the dark country fill; the legend uses matching colors. Charts remain opaque and borderless.</p>
+        <p class="metadata">Actual capture: 21:15 UTC, December 7, 2026</p>
+        <a href="images/11-high-contrast-pies.png"><img src="images/11-high-contrast-pies.png" alt="Dark Europe map with higher-contrast pie colors" loading="lazy"></a>
+        <a class="download" href="images/11-high-contrast-pies.png" download>Download PNG</a>
+      </article>
+
+      <article>
+        <h2>Tighter coastal crop</h2>
+        <p>The western frame moves close to Portugal's Atlantic coast; the eastern frame reaches the eastern edge of the Black Sea. The view is about 23% narrower, with all 38 pie charts retained and positioned at the centroids of the visible country shapes.</p>
+        <p class="metadata">Actual capture: 21:22 UTC, December 7, 2026</p>
+        <a href="images/12-tighter-coastal-crop.png"><img src="images/12-tighter-coastal-crop.png" alt="Europe religion map tightly cropped between Portugal and the eastern Black Sea" loading="lazy"></a>
+        <a class="download" href="images/12-tighter-coastal-crop.png" download>Download PNG</a>
+      </article>
+
+      <article>
+        <h2>Caucasus and Iran context outlines</h2>
+        <p>Georgia, Armenia, Azerbaijan, and Iran are included as background country shapes with borders, without pie charts. Georgia is partly visible; the other three lie outside the current crop. The tight coastal frame and all 38 existing pie charts are unchanged.</p>
+        <p class="metadata">Actual capture: 21:24 UTC, December 7, 2026</p>
+        <a href="images/13-caucasus-iran-outlines.png"><img src="images/13-caucasus-iran-outlines.png" alt="Tightly cropped Europe map including Caucasus and Iran context boundaries" loading="lazy"></a>
+        <a class="download" href="images/13-caucasus-iran-outlines.png" download>Download PNG</a>
+      </article>
+
+      <article>
+        <h2>Editable map configuration</h2>
+        <p>A separate configuration file controls theme and pie colors, pie size, country border width, and crop anchors and padding. Default appearance is unchanged; invalid settings produce visible errors.</p>
+        <p class="metadata">Actual capture: 21:33 UTC, December 7, 2026</p>
+        <a href="images/14-editable-configuration.png"><img src="images/14-editable-configuration.png" alt="Europe map with settings extracted into an editable configuration file" loading="lazy"></a>
+        <a class="download" href="images/14-editable-configuration.png" download>Download PNG</a>
+      </article>
+
+      <article>
+        <h2>Unaffiliated last</h2>
+        <p>Pie slices and the color legend now follow Christian, Muslim, Other, Unaffiliated. Category counts, colors, population sizing, and country-centroid positions are preserved.</p>
+        <p class="metadata">Actual capture: 21:34 UTC, December 7, 2026</p>
+        <a href="images/15-unaffiliated-last.png"><img src="images/15-unaffiliated-last.png" alt="Europe religion map with Unaffiliated last in pie charts and legend" loading="lazy"></a>
+        <a class="download" href="images/15-unaffiliated-last.png" download>Download PNG</a>
+      </article>
+
+      <article>
+        <h2>User-edited color palette</h2>
+        <p>Configured blue Christian slices, green Muslim slices, yellow Other slices, and slate Unaffiliated slices, with translucent country fill and subdued borders. User settings are preserved as supplied.</p>
+        <p class="metadata">Actual capture: 21:43 UTC, December 7, 2026</p>
+        <a href="images/16-user-color-palette.png"><img src="images/16-user-color-palette.png" alt="Europe map with the user-edited blue, green, yellow, and slate palette" loading="lazy"></a>
+        <a class="download" href="images/16-user-color-palette.png" download>Download PNG</a>
+      </article>
+
+      <article>
+        <h2>Thin light-gray pie outlines</h2>
+        <p>Each pie has a 0.35-pixel light-gray outer outline, with no borders between slices. Colors, counts, sizes, and positions are unchanged. Outline color and width are configurable, and hover tooltips remain unobstructed.</p>
+        <p class="metadata">Actual capture: 21:45 UTC, December 7, 2026</p>
+        <a href="images/17-thin-pie-outlines.png"><img src="images/17-thin-pie-outlines.png" alt="Europe religion map with very thin light-gray outlines around each pie chart" loading="lazy"></a>
+        <a class="download" href="images/17-thin-pie-outlines.png" download>Download PNG</a>
+      </article>
+
+      <article>
+        <h2>Updated user colors and borders</h2>
+        <p>User-edited lighter green Muslim slices, more translucent country fill, and subdued 0.5-pixel country borders. Pie outlines are disabled by the configured zero width. All settings are preserved as supplied.</p>
+        <p class="metadata">Actual capture: 21:50 UTC, December 7, 2026</p>
+        <a href="images/18-updated-colors-and-borders.png"><img src="images/18-updated-colors-and-borders.png" alt="Europe map with updated user colors, translucent countries, and no pie outlines" loading="lazy"></a>
+        <a class="download" href="images/18-updated-colors-and-borders.png" download>Download PNG</a>
+      </article>
+
+      <article>
+        <h2>Blue, green, white, and slate palette</h2>
+        <p>User-configured deep blue Christian slices, green Muslim slices, near-white Other slices, and slate Unaffiliated slices. Translucent countries, subdued borders, and disabled pie outlines remain unchanged.</p>
+        <p class="metadata">Actual capture: 21:58 UTC, December 7, 2026</p>
+        <a href="images/19-blue-green-white-palette.png"><img src="images/19-blue-green-white-palette.png" alt="Europe map with deep blue, green, near-white, and slate pie colors" loading="lazy"></a>
+        <a class="download" href="images/19-blue-green-white-palette.png" download>Download PNG</a>
+      </article>
+
+      <article>
+        <h2>Light palette and larger pies</h2>
+        <p>User-edited pale page, water, and country colors with blue, green, red, and gray slices. Maximum pie radius increased to 68. Settings preserved as supplied.</p>
+        <p class="metadata">Actual capture: 23:04 UTC, December 7, 2026</p>
+        <a href="images/20-light-palette-larger-pies.png"><img src="images/20-light-palette-larger-pies.png" alt="Light Europe map with larger blue, green, red, and gray pies" loading="lazy"></a>
+        <a class="download" href="images/20-light-palette-larger-pies.png" download>Download PNG</a>
+      </article>
+
+      <article>
+        <h2>Country borders above pies</h2>
+        <p>Country borders and coastlines render above pie charts in a transparent overlay. Land fills remain behind the charts, and the border overlay does not intercept hover tooltips. Existing pie colors, sizes, and shapes are unchanged.</p>
+        <p class="metadata">Actual capture: 23:04 UTC, December 7, 2026</p>
+        <a href="images/21-country-borders-on-top.png"><img src="images/21-country-borders-on-top.png" alt="Europe map with country boundaries drawn over the pie charts" loading="lazy"></a>
+        <a class="download" href="images/21-country-borders-on-top.png" download>Download PNG</a>
+      </article>
+
+      <article>
+        <h2>Configurable slice borders</h2>
+        <p>Slice border color and width are now configurable. Width zero keeps borders disabled; a positive width outlines each slice, including its outer arc. Country borders remain above the pies. Screenshot shows the saved settings with slice borders disabled.</p>
+        <p class="metadata">Actual capture: 23:07 UTC, December 7, 2026</p>
+        <a href="images/22-configurable-slice-borders.png"><img src="images/22-configurable-slice-borders.png" alt="Europe map with configurable slice-border settings, currently disabled" loading="lazy"></a>
+        <a class="download" href="images/22-configurable-slice-borders.png" download>Download PNG</a>
+      </article>
+
+      <article>
+        <h2>Gray pie and slice borders</h2>
+        <p>User-configured gray outer pie outlines and slice borders, both 0.25 pixels wide. The light palette, larger pies, and country borders above the charts are preserved as supplied.</p>
+        <p class="metadata">Actual capture: 23:11 UTC, December 7, 2026</p>
+        <a href="images/23-gray-pie-and-slice-borders.png"><img src="images/23-gray-pie-and-slice-borders.png" alt="Light Europe map with thin gray pie outlines and slice borders" loading="lazy"></a>
+        <a class="download" href="images/23-gray-pie-and-slice-borders.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Swiss editorial layout</h2>
+        <p>Oversized Helvetica-style typography, an asymmetric grid, fine rules, square map framing, a dedicated legend and reading guide, and three-column source notes. The layout stacks on smaller screens. User-configured map colors, data, and chart settings are unchanged.</p>
+        <p class="metadata">Actual capture: 23:16 UTC, December 7, 2026</p>
+        <a href="images/24-swiss-editorial-layout.png"><img src="images/24-swiss-editorial-layout.png" alt="Swiss-inspired Europe atlas page with oversized typography and a sidebar map key" loading="lazy"></a>
+        <a class="download" href="images/24-swiss-editorial-layout.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Pie-slice legend symbols</h2>
+        <p>Equal-sized quarter-pie symbols replace square legend swatches. Symbols are illustrative, not proportional to data. Category colors, order, and map charts are unchanged.</p>
+        <p class="metadata">Actual capture: 23:22 UTC, December 7, 2026</p>
+        <a href="images/25-pie-slice-legend.png"><img src="images/25-pie-slice-legend.png" alt="Swiss-inspired Europe map with colored pie-slice symbols in the legend" loading="lazy"></a>
+        <a class="download" href="images/25-pie-slice-legend.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Tighter north and south crop</h2>
+        <p>Trimmed 32 SVG units from both the top and bottom, reducing frame height from 740 to 676. All 38 pies remain fully visible, with sizes and positions unchanged. Vertical frame limits are configurable.</p>
+        <p class="metadata">Actual capture: 23:26 UTC, December 7, 2026</p>
+        <a href="images/26-tighter-north-south-crop.png"><img src="images/26-tighter-north-south-crop.png" alt="Europe religion map with tighter framing at the northern and southern edges" loading="lazy"></a>
+        <a class="download" href="images/26-tighter-north-south-crop.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Single-stroke country boundaries</h2>
+        <p>A shared TopoJSON mesh replaces individually stroked country polygons, so each coastline and shared border is drawn once. The configured 0.25-pixel non-scaling stroke is applied directly to the boundary path. Borders remain above the pies; chart geometry and colors are unchanged.</p>
+        <p class="metadata">Actual capture: 23:28 UTC, December 7, 2026</p>
+        <a href="images/27-single-stroke-boundaries.png"><img src="images/27-single-stroke-boundaries.png" alt="Europe map with consistent single-stroke coastlines and country boundaries" loading="lazy"></a>
+        <a class="download" href="images/27-single-stroke-boundaries.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Narrow horizontal legend wedges</h2>
+        <p>Legend symbols are now slim 30-degree pie wedges with a horizontal centerline. All symbols remain equal-sized and illustrative, with category colors and order preserved.</p>
+        <p class="metadata">Actual capture: 23:31 UTC, December 7, 2026</p>
+        <a href="images/28-narrow-horizontal-legend-wedges.png"><img src="images/28-narrow-horizontal-legend-wedges.png" alt="Europe map with narrow horizontal pie wedges in the legend" loading="lazy"></a>
+        <a class="download" href="images/28-narrow-horizontal-legend-wedges.png" download>Download PNG</a>
+      </article>
+      <article>
+        <h2>Linked country and pie hover</h2>
+        <p>Hovering a country or its pie now applies the same country highlight, matched by country code. Slice tooltips are preserved and the highlight clears on leaving. Screenshot shows the resting state.</p>
+        <p class="metadata">Actual capture: December 7, 2026</p>
+        <a href="images/29-linked-country-pie-hover.png"><img src="images/29-linked-country-pie-hover.png" alt="Europe map with linked country and pie hover and updated reading instructions" loading="lazy"></a>
+        <a class="download" href="images/29-linked-country-pie-hover.png" download>Download PNG</a>
+      </article>
+      </div>
+    </main>
+  </body>
+</html>

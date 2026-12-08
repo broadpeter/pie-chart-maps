@@ -1,0 +1,261 @@
+:root {
+  color-scheme: var(--color-scheme, dark);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--text-color, #e6edf3);
+  background: var(--page-background, #101820);
+}
+
+body {
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+main {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 36px 48px 40px;
+}
+
+.page-header {
+  border-top: 3px solid currentColor;
+  padding-top: 14px;
+  margin-bottom: 32px;
+}
+
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 34px 0 8px -0.055em;
+  font-size: clamp(72px, 11vw, 144px);
+  font-weight: 700;
+  letter-spacing: -0.075em;
+  line-height: 0.95;
+}
+
+.subtitle {
+  margin: 20px 0 0;
+  font-size: clamp(20px, 3vw, 30px);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.atlas-layout {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 32px;
+  border-top: 1px solid currentColor;
+  padding-top: 20px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.map-key {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.reading-guide {
+  border-top: 1px solid currentColor;
+  padding-top: 16px;
+  margin-top: 32px;
+}
+
+.reading-guide p {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.scope-label {
+  margin: auto 0 0;
+  padding-top: 40px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted-text, #a8b5c4);
+}
+
+.map-panel {
+  min-width: 0;
+  margin: 0;
+}
+
+.map-container {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--frame-border, #3d5165);
+  background: var(--water-color, #152330);
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.country {
+  fill: var(--country-fill, #263747);
+}
+
+.country-borders {
+  fill: none;
+  stroke: var(--country-border, #71869a);
+  stroke-width: var(--country-border-width, 0.7);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.country.is-highlighted {
+  fill: var(--country-hover, #364c60);
+}
+
+.population-slice {
+  fill-opacity: 1;
+  stroke: var(--slice-border, #f3f4e7);
+  stroke-width: var(--slice-border-width, 0);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.pie-outline {
+  fill: none;
+  stroke: var(--pie-border, #cbd3db);
+  stroke-width: var(--pie-border-width, 0.35);
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+#religion-legend {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  margin: 20px 0 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+#religion-legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.legend-swatch {
+  width: 24px;
+  height: 14px;
+  flex: 0 0 24px;
+}
+
+#status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+}
+
+#status[hidden] {
+  display: none;
+}
+
+.page-footer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  border-top: 1px solid currentColor;
+  margin-top: 32px;
+  padding-top: 16px;
+}
+
+.page-footer p,
+#data-note {
+  margin: 10px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted-text, #a8b5c4);
+}
+
+#data-note:empty {
+  display: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  main {
+    padding: 24px;
+  }
+
+  .atlas-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .map-key {
+    display: block;
+  }
+
+  #religion-legend {
+    flex-direction: row;
+    gap: 12px 20px;
+    margin-top: 12px;
+  }
+
+  .reading-guide {
+    border: 0;
+    padding: 0;
+    margin-top: 20px;
+  }
+
+  .scope-label {
+    display: none;
+  }
+
+  .page-footer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 420px) {
+  main {
+    padding: 20px 16px;
+  }
+
+  .masthead {
+    font-size: 9px;
+    letter-spacing: 0.06em;
+  }
+}
