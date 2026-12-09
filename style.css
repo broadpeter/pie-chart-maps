@@ -57,7 +57,9 @@ h2 {
 .map-container {
   position: relative;
   max-height: calc(100vh - var(--map-height-offset, 25px));
-  overflow: hidden;
+  overflow-y: hidden;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   background: var(--water-color, #152330);
 }
 
@@ -65,6 +67,7 @@ svg {
   display: block;
   width: 100%;
   height: auto;
+  min-width: 750px;
 }
 
 #map {
@@ -81,6 +84,13 @@ svg {
   stroke: var(--country-border, #71869a);
   stroke-width: var(--country-border-width, 0.7);
   stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.map-frame {
+  fill: none;
+  stroke: var(--frame-border, #3d5165);
   vector-effect: non-scaling-stroke;
   pointer-events: none;
 }
@@ -139,7 +149,7 @@ svg {
 #religion-legend li {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 3px;
 }
 
 .legend-swatch {
