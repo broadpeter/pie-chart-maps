@@ -335,39 +335,92 @@ async function drawMap() {
 
     // Apply collision/force simulation for treemaps to prevent overlaps
     if (isTreemap) {
-      const minGap = 12;
-      const simulationNodes = populations.map(country => ({
-        ...country,
-        x: country.center[0],
-        y: country.center[1],
-        r: Math.sqrt(Math.PI) * radius(country.population) / 2 + minGap,
-      }));
+      const minGap = 3;  // Small gap to ensure separation
+      const repulsionStrength = 20;
+      const simulationNodes = populations.map(country => {
+        const side = Math.sqrt(Math.PI) * radius(country.population);
+        const half = side / 2;
+        return {
+          ...country,
+          x: country.center[0],
+          y: country.center[1],
+          vx: 0,
+          vy: 0,
+          half: half + minGap / 2,
+        };
+      });
 
-      const simulation = d3.forceSimulation(simulationNodes)
-        .force("collide", d3.forceCollide(d => d.r))
-        .force("x", d3.forceX(d => d.center[0]).strength(0.25))
-        .force("y", d3.forceY(d => d.center[1]).strength(0.25))
-        .velocityDecay(0.35)
-        .alpha(1)
-        .alphaDecay(0.018)
-        .stop();
+      // Custom rectangle collision with force-directed repulsion
+      function tickCollisions() {
+        for (let i = 0; i < simulationNodes.length; i++) {
+          for (let j = i + 1; j < simulationNodes.length; j++) {
+            const a = simulationNodes[i];
+            const b = simulationNodes[j];
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const minDist = a.half + b.half;
+            const distance = Math.sqrt(dx * dx + dy * dy) || 1;
+            
+            // Strong collision prevention - increase push to 1.0
+            if (distance < minDist) {
+              const angle = Math.atan2(dy, dx);
+              const overlap = minDist - distance;
+              const pushX = Math.cos(angle) * overlap;  // Stronger push
+              const pushY = Math.sin(angle) * overlap;
+              a.vx -= pushX;
+              a.vy -= pushY;
+              b.vx += pushX;
+              b.vy += pushY;
+            }
+            
+            // Gentle repulsive force to create small gap
+            const repulsionDist = minDist * 1.2;
+            if (distance < repulsionDist && distance >= minDist) {
+              const angle = Math.atan2(dy, dx);
+              const strength = (repulsionDist - distance) / repulsionDist * repulsionStrength;
+              a.vx -= Math.cos(angle) * strength;
+              a.vy -= Math.sin(angle) * strength;
+              b.vx += Math.cos(angle) * strength;
+              b.vy += Math.sin(angle) * strength;
+            }
+          }
+        }
+      }
 
-      for (let i = 0; i < 1000; ++i) simulation.tick();
+      // Run collision iterations - minimal anchor allows collision to fully resolve
+      for (let iter = 0; iter < 1000; iter++) {
+        // Apply velocity damping
+        simulationNodes.forEach(node => {
+          node.vx *= 0.94;
+          node.vy *= 0.94;
+          node.x += node.vx;
+          node.y += node.vy;
+          
+          // Very weak pull back toward origin - allow maximum movement for collision
+          const dx = node.center[0] - node.x;
+          const dy = node.center[1] - node.y;
+          node.vx += dx * 0.03;  // Very minimal anchor
+          node.vy += dy * 0.03;
+        });
+        
+        tickCollisions();
+      }
 
       // Update populations array with new positions from collision simulation
       simulationNodes.forEach((node, index) => {
         populations[index].center = [node.x, node.y];
       });
 
-      // Debug: Add faint outlines showing collision boundaries
+      // Debug: Add rectangles showing collision boundaries
       if (mapConfig.showDebugCollisionCircles) {
         d3.select("#map").append("g").attr("id", "collision-debug")
-          .selectAll("circle")
+          .selectAll("rect")
           .data(simulationNodes)
-          .join("circle")
-          .attr("cx", d => d.x)
-          .attr("cy", d => d.y)
-          .attr("r", d => d.r)
+          .join("rect")
+          .attr("x", d => d.x - d.half)
+          .attr("y", d => d.y - d.half)
+          .attr("width", d => d.half * 2)
+          .attr("height", d => d.half * 2)
           .attr("fill", "none")
           .attr("stroke", "#ff6b6b")
           .attr("stroke-width", 1)
