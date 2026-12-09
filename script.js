@@ -798,19 +798,21 @@ async function drawMap() {
       .selectAll("li")
       .data(religionCategories)
       .join("li");
-    const legendSwatches = religionLegend.append("svg")
-      .attr("class", "legend-swatch")
-      .attr("viewBox", "0 0 24 14")
-      .attr("aria-hidden", "true");
     if (isTreemap) {
-      legendSwatches.append("rect")
+      const treemapSwatches = religionLegend.append("svg")
+        .attr("class", "legend-swatch legend-swatch-treemap")
+        .attr("viewBox", "0 0 14 14")
+        .attr("width", 14)
+        .attr("height", 14)
+        .attr("aria-hidden", "true");
+      treemapSwatches.append("rect")
         .attr("class", "population-slice")
         .attr("x", 2)
         .attr("y", 2)
         .attr("width", 10)
         .attr("height", 10)
         .attr("fill", category => category.color);
-      legendSwatches.append("rect")
+      treemapSwatches.append("rect")
         .attr("class", "pie-outline")
         .attr("x", 2)
         .attr("y", 2)
@@ -818,6 +820,12 @@ async function drawMap() {
         .attr("height", 10)
         .attr("aria-hidden", "true");
     } else {
+      const legendSwatches = religionLegend.append("svg")
+        .attr("class", "legend-swatch")
+        .attr("viewBox", "0 0 24 14")
+        .attr("width", 24)
+        .attr("height", 14)
+        .attr("aria-hidden", "true");
       legendSwatches.append("path")
         .attr("class", "population-slice")
         .attr("transform", "translate(2, 7)")
@@ -838,3 +846,4 @@ async function drawMap() {
 }
 
 drawMap();
+

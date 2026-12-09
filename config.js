@@ -51,7 +51,7 @@ const mapConfig = {
       "dark-bar-text": "#ffffff",
     },
   },
-  maxPieRadius: 68,
+  maxPieRadius: 75,
   // Map height is limited to 100vh minus this many pixels.
   mapHeightOffset: 25,
   countryBorderWidth: 0.25,
@@ -62,6 +62,9 @@ const mapConfig = {
   showCountryLabels: false,
   // Show debug collision circles for treemaps (set to false for production).
   showDebugCollisionCircles: false,
+  // Set to "none", "land" (border around land), "land-frame" (rectangular frame only where land touches it), or "full" (full rectangular frame)
+  frameType: "none",
+  frameStrokeWidth: 1.5,
   // Country-label halo in the water color; 0 disables it, 2 restores it.
   labelOutlineWidth: 0,
   // Set above 0 (for example 0.35) to outline slices, including their outer arcs.

@@ -455,11 +455,27 @@
         <a class="download" href="images/57-denomination-treemap-spaced.png" download>Download PNG</a>
       </article>
       <article>
-        <h2>Treemap collision spacing improved (12px gap, optimized)</h2>
-        <p>Enhanced collision detection with 12-pixel minimum gap and optimized force parameters. The collision simulation uses moderate force strength (0.25) and 1000 iterations for a balanced layout that reduces overlap while maintaining geographic fidelity. Treemap positions are now correctly synchronized with collision simulation results, ensuring all treemaps are positioned within their collision boundaries. This creates small visible gaps between adjacent treemaps (like Germany and Netherlands) without distorting the geographic distribution.</p>
+        <h2>Treemap collision spacing improved (8px gap, optimized)</h2>
+        <p>Enhanced collision detection with 8-pixel minimum gap and optimized force parameters. The collision simulation uses moderate force strength (0.25) and 1000 iterations for a balanced layout that reduces overlap while maintaining geographic fidelity. Treemap positions are now correctly synchronized with collision simulation results, ensuring all treemaps are positioned within their collision boundaries. This creates subtle spacing in dense regions like central Europe without distorting the geographic distribution.</p>
         <p class="metadata">Actual capture: December 8, 2026</p>
-        <a href="images/59-treemap-improved-collision.png"><img src="images/59-treemap-improved-collision.png" alt="Denomination treemap with optimized 12px collision spacing" loading="lazy"></a>
+        <a href="images/59-treemap-improved-collision.png"><img src="images/59-treemap-improved-collision.png" alt="Denomination treemap with optimized 8px collision spacing" loading="lazy"></a>
         <a class="download" href="images/59-treemap-improved-collision.png" download>Download PNG</a>
+      </article>
+
+      <article>
+        <h2>Treemap with D3 force-directed rectangular collision</h2>
+        <p>Refactored treemap collision detection to use D3.js native force simulation with a custom rectangular collision force. The new approach uses <code>forceX</code> and <code>forceY</code> to anchor treemaps to their geographic positions (0.08 strength) and a custom <code>forceCollideRect</code> that detects overlap along the axis of least penetration, pushing treemaps apart with 2-pixel minimum gap. This achieves cleaner code and better performance: only 300 iterations (vs 1000) with the same or better collision results. Legend squares are now styled with the same borders as the actual treemap rectangles, and an optional frame border around land features or the full map can be enabled via config.</p>
+        <p class="metadata">Actual capture: December 9, 2026</p>
+        <a href="images/60-treemap-d3-force-collision.png"><img src="images/60-treemap-d3-force-collision.png" alt="Denomination treemap with D3 force-directed rectangular collision detection" loading="lazy"></a>
+        <a class="download" href="images/60-treemap-d3-force-collision.png" download>Download PNG</a>
+      </article>
+
+      <article>
+        <h2>Legend wedges without background rectangles</h2>
+        <p>Fixed legend symbols to show only the colored pie wedge, removing the background rectangle fill. All six denomination categories display as clean slice shapes.</p>
+        <p class="metadata">Actual capture: December 9, 2026</p>
+        <a href="images/61-legend-wedges-only.png"><img src="images/61-legend-wedges-only.png" alt="Denomination treemap with pie wedge legend symbols" loading="lazy"></a>
+        <a class="download" href="images/61-legend-wedges-only.png" download>Download PNG</a>
       </article>
       </div>
     </main>

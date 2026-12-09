@@ -27,7 +27,7 @@
         <figure class="map-panel">
           <div class="map-container">
             <span id="map-title" hidden>Map of European religious denominations (treemap view)</span>
-            <svg id="map" data-religion-groups="denominations" data-chart="treemap" viewBox="0 0 960 740" role="img" aria-labelledby="map-title map-description">
+            <svg id="map" data-religion-groups="denominations" data-chart="treemap" data-collision="rect" viewBox="0 0 960 740" role="img" aria-labelledby="map-title map-description">
               <desc id="map-description">A Europe-centered conic conformal map cropped from Portugal to the eastern Black Sea. Each country is represented by a treemap square sized by total population from data.csv. Within each treemap, rectangles represent religious percentages from data2.csv for Catholic, Protestant, Orthodox, Muslim, Other, and Unaffiliated, colored accordingly. Larger rectangles represent larger shares. Countries are positioned at the centroids of their visible shapes. Countries without population or percentage data have outlines only. The original map crop and context outlines are retained.</desc>
             </svg>
             <p id="status" role="status">Loading map...</p>
