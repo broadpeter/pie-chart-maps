@@ -173,6 +173,14 @@ svg {
   flex-shrink: 0;
 }
 
+
+.legend-swatch-treemap {
+  max-width: 14px !important;
+  min-width: 14px !important;
+  width: 14px !important;
+  flex: 0 0 14px !important;
+}
+
 .map-tooltip {
   position: fixed;
   z-index: 10;
@@ -190,6 +198,8 @@ svg {
   pointer-events: none;
 }
 
+
+
 .map-tooltip[hidden] {
   display: none;
 }
@@ -205,27 +215,39 @@ svg {
   color: var(--tooltip-muted-text, #a8b5c4);
 }
 
+
+
 .map-tooltip table {
   width: auto;
   border-collapse: collapse;
 }
 
+
+
 .map-tooltip th,
+
+
 .map-tooltip td {
   padding: var(--tooltip-row-padding, 3px) 0;
   text-align: right;
   white-space: nowrap;
 }
 
+
+
 .map-tooltip td {
   padding-left: var(--tooltip-bar-count-gap, 8px);
 }
+
+
 
 .map-tooltip .tooltip-bar-cell {
   width: calc(var(--tooltip-bar-width, 100px) + var(--tooltip-name-bar-gap, 10px));
   padding-left: var(--tooltip-name-bar-gap, 10px);
   text-align: left;
 }
+
+
 
 .map-tooltip tbody th {
   font-weight: 400;
@@ -394,11 +416,15 @@ a:focus-visible {
   }
 }
 
+
+
 .map-tooltip.is-stacked tbody tr {
   display: grid;
   grid-template-columns: var(--tooltip-name-width) auto;
   padding: var(--tooltip-row-padding, 3px) 0;
 }
+
+
 
 .map-tooltip.is-stacked .tooltip-bar-cell {
   width: auto;
@@ -407,15 +433,21 @@ a:focus-visible {
   padding: 0;
 }
 
+
+
 .map-tooltip.is-stacked tbody th {
   grid-column: 1;
   grid-row: 1;
 }
 
+
+
 .map-tooltip.is-stacked .tooltip-count {
   grid-column: 2;
   grid-row: 1;
 }
+
+
 
 .map-tooltip.is-stacked .tooltip-bar {
   width: 100%;
@@ -427,3 +459,5 @@ a:focus-visible {
     transition: none;
   }
 }
+
+
