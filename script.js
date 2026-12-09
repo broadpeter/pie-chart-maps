@@ -335,7 +335,7 @@ async function drawMap() {
 
     // Apply collision/force simulation for treemaps to prevent overlaps
     if (isTreemap) {
-      const minGap = 8;
+      const minGap = 12;
       const simulationNodes = populations.map(country => ({
         ...country,
         x: country.center[0],
