@@ -95,11 +95,14 @@ function applyMapConfig() {
   }
   for (const name of [
     "countryBorderWidth", "pieBorderWidth", "pieHoverBorderWidth",
-    "sliceBorderWidth", "labelOutlineWidth", "mapHeightOffset",
+    "sliceBorderWidth", "labelOutlineWidth", "mapHeightOffset", "frameStrokeWidth",
   ]) {
     if (!Number.isFinite(mapConfig[name]) || mapConfig[name] < 0) {
       throw new Error(`config.js ${name} must be a nonnegative number.`);
     }
+  }
+  if (!["none", "land", "full", "land-frame"].includes(mapConfig.frameType)) {
+    throw new Error('config.js frameType must be "none", "land", "full", or "land-frame".');
   }
   for (const name of ["west", "east"]) {
     const point = mapConfig.crop[name];
@@ -334,80 +337,67 @@ async function drawMap() {
       .attr("aria-label", country => isDenominationMap ? country.name : `${country.name} (${country.year})`);
 
     // Apply collision/force simulation for treemaps to prevent overlaps
-    if (isTreemap) {
-      const minGap = 3;  // Small gap to ensure separation
-      const repulsionStrength = 20;
-      const simulationNodes = populations.map(country => {
+    // Skip collision if data-collision="off" (for experimental versions)
+    const collisionMode = document.querySelector("#map").dataset.collision;
+    if (isTreemap && collisionMode !== "off") {
+      const gap = collisionMode === "rect" ? 2 : 3;  // 2px for rect method, 3px for legacy
+      
+      // Build nodes for force simulation
+      const nodes = populations.map(country => {
         const side = Math.sqrt(Math.PI) * radius(country.population);
-        const half = side / 2;
         return {
-          ...country,
-          x: country.center[0],
+          id: country.name,
+          ax: country.center[0],  // Anchor position (original geographic center)
+          ay: country.center[1],
+          x: country.center[0],   // Current position
           y: country.center[1],
-          vx: 0,
-          vy: 0,
-          half: half + minGap / 2,
+          s: side / 2,  // Half-width/height of square
         };
       });
 
-      // Custom rectangle collision with force-directed repulsion
-      function tickCollisions() {
-        for (let i = 0; i < simulationNodes.length; i++) {
-          for (let j = i + 1; j < simulationNodes.length; j++) {
-            const a = simulationNodes[i];
-            const b = simulationNodes[j];
-            const dx = b.x - a.x;
-            const dy = b.y - a.y;
-            const minDist = a.half + b.half;
-            const distance = Math.sqrt(dx * dx + dy * dy) || 1;
-            
-            // Strong collision prevention - increase push to 1.0
-            if (distance < minDist) {
-              const angle = Math.atan2(dy, dx);
-              const overlap = minDist - distance;
-              const pushX = Math.cos(angle) * overlap;  // Stronger push
-              const pushY = Math.sin(angle) * overlap;
-              a.vx -= pushX;
-              a.vy -= pushY;
-              b.vx += pushX;
-              b.vy += pushY;
-            }
-            
-            // Gentle repulsive force to create small gap
-            const repulsionDist = minDist * 1.2;
-            if (distance < repulsionDist && distance >= minDist) {
-              const angle = Math.atan2(dy, dx);
-              const strength = (repulsionDist - distance) / repulsionDist * repulsionStrength;
-              a.vx -= Math.cos(angle) * strength;
-              a.vy -= Math.sin(angle) * strength;
-              b.vx += Math.cos(angle) * strength;
-              b.vy += Math.sin(angle) * strength;
+      // Custom rectangular collision force (d3.forceCollide is circular only)
+      function forceCollideRect(padding = 0) {
+        let forceNodes;
+        function force(alpha) {
+          const strength = 0.7;
+          for (let i = 0; i < forceNodes.length; i++) {
+            for (let j = i + 1; j < forceNodes.length; j++) {
+              const a = forceNodes[i], b = forceNodes[j];
+              const dx = b.x - a.x, dy = b.y - a.y;
+              const minX = (a.s + b.s) + padding;
+              const minY = (a.s + b.s) + padding;
+              const ox = minX - Math.abs(dx);
+              const oy = minY - Math.abs(dy);
+              if (ox > 0 && oy > 0) {
+                // Push apart along the axis of least penetration
+                if (ox < oy) {
+                  const push = ox * strength * (dx < 0 ? -1 : 1) / 2;
+                  a.x -= push;
+                  b.x += push;
+                } else {
+                  const push = oy * strength * (dy < 0 ? -1 : 1) / 2;
+                  a.y -= push;
+                  b.y += push;
+                }
+              }
             }
           }
         }
+        force.initialize = n => (forceNodes = n);
+        return force;
       }
 
-      // Run collision iterations - minimal anchor allows collision to fully resolve
-      for (let iter = 0; iter < 1000; iter++) {
-        // Apply velocity damping
-        simulationNodes.forEach(node => {
-          node.vx *= 0.94;
-          node.vy *= 0.94;
-          node.x += node.vx;
-          node.y += node.vy;
-          
-          // Very weak pull back toward origin - allow maximum movement for collision
-          const dx = node.center[0] - node.x;
-          const dy = node.center[1] - node.y;
-          node.vx += dx * 0.03;  // Very minimal anchor
-          node.vy += dy * 0.03;
-        });
-        
-        tickCollisions();
-      }
+      // Run D3 force simulation with rectangular collision
+      const sim = d3.forceSimulation(nodes)
+        .force("x", d3.forceX(d => d.ax).strength(0.08))
+        .force("y", d3.forceY(d => d.ay).strength(0.08))
+        .force("collide", forceCollideRect(gap))
+        .stop();
 
-      // Update populations array with new positions from collision simulation
-      simulationNodes.forEach((node, index) => {
+      for (let i = 0; i < 300; i++) sim.tick();
+
+      // Update populations array with new positions from simulation
+      nodes.forEach((node, index) => {
         populations[index].center = [node.x, node.y];
       });
 
@@ -415,12 +405,12 @@ async function drawMap() {
       if (mapConfig.showDebugCollisionCircles) {
         d3.select("#map").append("g").attr("id", "collision-debug")
           .selectAll("rect")
-          .data(simulationNodes)
+          .data(nodes)
           .join("rect")
-          .attr("x", d => d.x - d.half)
-          .attr("y", d => d.y - d.half)
-          .attr("width", d => d.half * 2)
-          .attr("height", d => d.half * 2)
+          .attr("x", d => d.x - d.s)
+          .attr("y", d => d.y - d.s)
+          .attr("width", d => d.s * 2)
+          .attr("height", d => d.s * 2)
           .attr("fill", "none")
           .attr("stroke", "#ff6b6b")
           .attr("stroke-width", 1)
@@ -566,7 +556,6 @@ async function drawMap() {
       highlightedCode = code;
       updateTooltip(code);
       countryShapes.classed("is-highlighted", country => countryCode(country) === code);
-      if (isTreemap) return;
       if (raisedChart) {
         moveChart(raisedChart.node, raisedChart.parent, raisedChart.next);
         raisedChart = null;
@@ -578,7 +567,7 @@ async function drawMap() {
           parent: chart.parentNode,
           next: chart.nextSibling,
         };
-        // Move only the active pie above the borders, not the whole chart layer.
+        // Move only the active chart above the borders, not the whole chart layer.
         moveChart(chart, document.querySelector("#map"), null);
       }
       countryCharts.classed("is-highlighted", country => country.code === code);
@@ -712,6 +701,83 @@ async function drawMap() {
       .attr("aria-hidden", "true")
       .attr("d", path);
 
+    // Add frame border if configured
+    if (mapConfig.frameType === "land") {
+      // Create a frame around all land features
+      const landFrame = topojson.mesh(world, {
+        type: "GeometryCollection",
+        geometries: world.objects.countries.geometries.filter(country =>
+          displayedNames.has(country.properties.name)
+        ),
+      }, (a, b) => a === b); // Only exterior arcs
+      d3.select("#map")
+        .append("path")
+        .datum(landFrame)
+        .attr("class", "map-frame")
+        .attr("aria-hidden", "true")
+        .attr("stroke-width", mapConfig.frameStrokeWidth)
+        .attr("d", path);
+    } else if (mapConfig.frameType === "full") {
+      // Add a full rectangular frame
+      const svg = d3.select("#map");
+      const viewBox = svg.attr("viewBox").split(" ").map(Number);
+      d3.select("#map")
+        .append("rect")
+        .attr("class", "map-frame")
+        .attr("aria-hidden", "true")
+        .attr("x", viewBox[0])
+        .attr("y", viewBox[1])
+        .attr("width", viewBox[2])
+        .attr("height", viewBox[3])
+        .attr("stroke-width", mapConfig.frameStrokeWidth);
+    } else if (mapConfig.frameType === "land-frame") {
+      // Create a rectangular frame but only draw it where it touches land
+      const svg = d3.select("#map");
+      const viewBox = svg.attr("viewBox").split(" ").map(Number);
+      const [x0, y0, width, height] = viewBox;
+      const x1 = x0 + width;
+      const y1 = y0 + height;
+      
+      // Get the land boundary mesh
+      const landMesh = topojson.mesh(world, {
+        type: "GeometryCollection",
+        geometries: world.objects.countries.geometries.filter(country =>
+          displayedNames.has(country.properties.name)
+        ),
+      }, (a, b) => a === b);
+      
+      // Create frame rectangle path
+      const framePath = d3.path();
+      framePath.moveTo(x0, y0);
+      framePath.lineTo(x1, y0);
+      framePath.lineTo(x1, y1);
+      framePath.lineTo(x0, y1);
+      framePath.closePath();
+      
+      // Convert both paths to screen coordinates and find intersections
+      // For simplicity, we'll draw frame segments that are near land boundaries
+      const svg_element = svg.node();
+      const landPathData = path(landMesh);
+      
+      // Draw the frame, but use a clip path based on land boundaries
+      svg.append("defs").append("clipPath")
+        .attr("id", "land-clip")
+        .append("path")
+        .attr("d", landPathData);
+      
+      svg.append("g")
+        .attr("clip-path", "url(#land-clip)")
+        .append("rect")
+        .attr("class", "map-frame")
+        .attr("aria-hidden", "true")
+        .attr("x", x0)
+        .attr("y", y0)
+        .attr("width", width)
+        .attr("height", height)
+        .attr("stroke-width", mapConfig.frameStrokeWidth)
+        .attr("fill", "none");
+    }
+
     if (!isTreemap && mapConfig.showCountryLabels) {
       d3.select("#map")
         .append("g")
@@ -738,9 +804,19 @@ async function drawMap() {
       .attr("aria-hidden", "true");
     if (isTreemap) {
       legendSwatches.append("rect")
-        .attr("width", 24)
-        .attr("height", 14)
+        .attr("class", "population-slice")
+        .attr("x", 2)
+        .attr("y", 2)
+        .attr("width", 10)
+        .attr("height", 10)
         .attr("fill", category => category.color);
+      legendSwatches.append("rect")
+        .attr("class", "pie-outline")
+        .attr("x", 2)
+        .attr("y", 2)
+        .attr("width", 10)
+        .attr("height", 10)
+        .attr("aria-hidden", "true");
     } else {
       legendSwatches.append("path")
         .attr("class", "population-slice")

@@ -121,6 +121,11 @@ svg {
   stroke-width: var(--pie-hover-border-width, 1);
 }
 
+.country-treemap.is-highlighted .pie-outline {
+  stroke: var(--pie-hover-border, #323639);
+  stroke-width: var(--pie-hover-border-width, 1);
+}
+
 .country-labels {
   pointer-events: none;
 }
