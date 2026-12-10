@@ -652,7 +652,7 @@ async function drawMap() {
       }
     });
     
-    // Dismiss tooltip on any scroll event (both horizontal and vertical on mobile)
+    // Dismiss tooltip on map container scroll (horizontal on all viewports, vertical on mobile)
     d3.select(".map-container").on("scroll.map-tooltip", () => {
       if (clickableTooltipActive) {
         highlightCountry(null);
