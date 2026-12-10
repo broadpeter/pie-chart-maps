@@ -528,12 +528,38 @@ async function drawMap() {
       const inset = 12;
       const chart = countryCharts.filter(country => country.code === highlightedCode).node();
       const anchor = chart ? chart.getBoundingClientRect() : null;
-      let left = (anchor ? anchor.right : event.clientX) + gap;
-      let top = anchor ? anchor.top + (anchor.height - height) / 2 : event.clientY + gap;
-      if (left + width > window.innerWidth - inset) {
-        left = (anchor ? anchor.left : event.clientX) - gap - width;
+      
+      const isMobile = window.innerWidth < 768;
+      
+      let left, top;
+      
+      if (isMobile && anchor) {
+        // Mobile: position above or below the chart based on its position in viewport
+        const chartCenterY = anchor.top + anchor.height / 2;
+        const viewportMiddle = window.innerHeight / 2;
+        
+        // Position tooltip above or below chart
+        if (chartCenterY < viewportMiddle) {
+          // Chart in top half → position below
+          top = anchor.bottom + gap;
+        } else {
+          // Chart in bottom half → position above
+          top = anchor.top - gap - height;
+        }
+        
+        // Center horizontally relative to chart
+        left = anchor.left + (anchor.width - width) / 2;
+      } else {
+        // Desktop: original behavior (right-side positioning with fallback to left)
+        left = (anchor ? anchor.right : event.clientX) + gap;
+        top = anchor ? anchor.top + (anchor.height - height) / 2 : event.clientY + gap;
+        
+        if (left + width > window.innerWidth - inset) {
+          left = (anchor ? anchor.left : event.clientX) - gap - width;
+        }
+        if (!anchor && top + height > window.innerHeight - inset) top = event.clientY - gap - height;
       }
-      if (!anchor && top + height > window.innerHeight - inset) top = event.clientY - gap - height;
+      
       tooltip.style("left", `${Math.max(inset, Math.min(left, window.innerWidth - width - inset))}px`)
         .style("top", `${Math.max(inset, Math.min(top, window.innerHeight - height - inset))}px`);
     }
@@ -591,17 +617,23 @@ async function drawMap() {
       })
       .on("click", event => {
         const chart = event.target.closest(".country-pie, .country-treemap");
-        const country = event.target.closest(".country");
-        const code = chart ? chart.__data__.code :
-          country ? countryCode(country.__data__) : null;
+        const code = chart ? chart.__data__.code : null;
         
         if (code && code === highlightedCode) {
+          // Clicked same chart again - toggle off
           highlightCountry(null);
           clickableTooltipActive = false;
         } else if (code) {
+          // Clicked a different chart - show it
           highlightCountry(code);
           clickableTooltipActive = true;
           positionTooltip(event);
+        } else {
+          // Clicked anywhere else - dismiss tooltip
+          if (clickableTooltipActive) {
+            highlightCountry(null);
+            clickableTooltipActive = false;
+          }
         }
         event.stopPropagation();
       });
@@ -617,6 +649,15 @@ async function drawMap() {
       if (clickableTooltipActive) return;
       highlightCountry(null);
     });
+    
+    // Dismiss tooltip on map container scroll (horizontal scroll on mobile)
+    d3.select(".map-container").on("scroll.map-tooltip", () => {
+      if (clickableTooltipActive) {
+        highlightCountry(null);
+        clickableTooltipActive = false;
+      }
+    });
+    
     d3.select(document.fonts).on("loadingdone.map-tooltip", () => {
       if (clickableTooltipActive) return;
       highlightCountry(null);
