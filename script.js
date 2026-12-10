@@ -600,6 +600,8 @@ async function drawMap() {
     }
 
     let clickableTooltipActive = false;
+    let lastTouchTapCode = null;
+    let lastTouchTapTime = 0;
 
     // Delegation keeps hover stable when the active pie changes SVG parents.
     d3.select("#map")
@@ -614,25 +616,56 @@ async function drawMap() {
       .on("pointerleave", () => {
         if (clickableTooltipActive) return;
         highlightCountry(null);
+        lastTouchTapCode = null;
+      })
+      .on("pointerdown", event => {
+        // On touch/pen input, show tooltip like hover preview
+        if (event.pointerType === "touch" || event.pointerType === "pen") {
+          const chart = event.target.closest(".country-pie, .country-treemap");
+          const country = event.target.closest(".country");
+          const code = chart ? chart.__data__.code :
+            country ? countryCode(country.__data__) : null;
+          
+          if (code) {
+            lastTouchTapCode = code;
+            lastTouchTapTime = Date.now();
+            highlightCountry(code);
+            positionTooltip(event);
+          }
+        }
       })
       .on("click", event => {
         const chart = event.target.closest(".country-pie, .country-treemap");
-        const code = chart ? chart.__data__.code : null;
+        const country = event.target.closest(".country");
+        const code = chart ? chart.__data__.code :
+          country ? countryCode(country.__data__) : null;
         
-        if (code && code === highlightedCode) {
-          // Clicked same chart again - toggle off
-          highlightCountry(null);
-          clickableTooltipActive = false;
-        } else if (code) {
-          // Clicked a different chart - show it
-          highlightCountry(code);
-          clickableTooltipActive = true;
-          positionTooltip(event);
+        // Check if this click is part of an immediate tap sequence (within 300ms)
+        const isImmediateClickAfterTap = code === lastTouchTapCode && (Date.now() - lastTouchTapTime < 300);
+        
+        if (code) {
+          if (isImmediateClickAfterTap) {
+            // This is the click that comes right after a tap - make it sticky
+            clickableTooltipActive = true;
+            lastTouchTapCode = null;
+          } else if (code === highlightedCode && clickableTooltipActive) {
+            // Clicked same sticky country again - toggle off
+            highlightCountry(null);
+            clickableTooltipActive = false;
+            lastTouchTapCode = null;
+          } else {
+            // Clicked a different country - switch to it (make it sticky)
+            highlightCountry(code);
+            clickableTooltipActive = true;
+            lastTouchTapCode = null;
+            positionTooltip(event);
+          }
         } else {
-          // Clicked anywhere else - dismiss tooltip
+          // Clicked outside any country - dismiss tooltip
           if (clickableTooltipActive) {
             highlightCountry(null);
             clickableTooltipActive = false;
+            lastTouchTapCode = null;
           }
         }
         event.stopPropagation();
@@ -642,6 +675,7 @@ async function drawMap() {
       if (clickableTooltipActive && !event.target.closest("#map, #country-tooltip")) {
         highlightCountry(null);
         clickableTooltipActive = false;
+        lastTouchTapCode = null;
       }
     });
     
@@ -649,6 +683,7 @@ async function drawMap() {
       if (clickableTooltipActive) {
         highlightCountry(null);
         clickableTooltipActive = false;
+        lastTouchTapCode = null;
       }
     });
     
@@ -657,17 +692,20 @@ async function drawMap() {
       if (clickableTooltipActive) {
         highlightCountry(null);
         clickableTooltipActive = false;
+        lastTouchTapCode = null;
       }
     });
     
     d3.select(document.fonts).on("loadingdone.map-tooltip", () => {
       if (clickableTooltipActive) return;
       highlightCountry(null);
+      lastTouchTapCode = null;
     });
     d3.select(document).on("keydown.map-tooltip", event => {
       if (event.key === "Escape") {
         highlightCountry(null);
         clickableTooltipActive = false;
+        lastTouchTapCode = null;
       }
     });
 
