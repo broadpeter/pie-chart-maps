@@ -627,8 +627,12 @@ async function drawMap() {
             country ? countryCode(country.__data__) : null;
           
           if (code) {
-            lastTouchTapCode = code;
-            lastTouchTapTime = Date.now();
+            // Only update tap tracking if this is a new country or no country is currently pinned
+            // This allows the click handler to properly detect toggle-off on the pinned country
+            if (!clickableTooltipActive || code !== highlightedCode) {
+              lastTouchTapCode = code;
+              lastTouchTapTime = Date.now();
+            }
             highlightCountry(code);
             positionTooltip(event);
           }
