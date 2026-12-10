@@ -1,8 +1,8 @@
 :root {
-  color-scheme: var(--color-scheme, dark);
+  color-scheme: var(--color-scheme, light);
   font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  color: var(--text-color, #e6edf3);
-  background: var(--page-background, #101820);
+  color: var(--text-color, #323639);
+  background: var(--page-background, #fdfef8);
 }
 
 body {
@@ -14,7 +14,6 @@ body {
 }
 
 main {
-  max-width: 1100px;
   margin: 0 auto;
   padding: 28px 32px 32px;
 }
@@ -35,7 +34,7 @@ h1 {
   margin: 6px 0 0;
   font-size: 16px;
   line-height: 1.4;
-  color: var(--muted-text, #a8b5c4);
+  color: var(--muted-text, #555759);
 }
 
 h2 {
@@ -52,36 +51,38 @@ h2 {
 .map-panel {
   min-width: 0;
   margin: 0;
+  width: fit-content;
+  max-width: 100%;
 }
 
 .map-container {
   position: relative;
-  max-height: calc(100vh - var(--map-height-offset, 25px));
-  overflow-y: hidden;
+  height: calc(100vh - var(--map-height-offset, 25px));
+  overflow-y: auto;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  background: var(--water-color, #152330);
+  background: var(--water-color, #fdfef8);
 }
 
 svg {
   display: block;
-  width: 100%;
-  height: auto;
+  height: 100%;
+  width: auto;
   min-width: 600px;
 }
 
 #map {
-  max-height: inherit;
+  height: inherit;
 }
 
 .country {
-  fill: var(--country-fill, #263747);
+  fill: var(--country-fill, #fcfae9);
   transition: fill 120ms ease-out;
 }
 
 .country-borders {
   fill: none;
-  stroke: var(--country-border, #71869a);
+  stroke: var(--country-border, rgb(91, 91, 91));
   stroke-width: var(--country-border-width, 0.7);
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
@@ -96,12 +97,12 @@ svg {
 }
 
 .country.is-highlighted {
-  fill: var(--country-hover, #364c60);
+  fill: var(--country-hover, #e7e5dd);
 }
 
 .population-slice {
   fill-opacity: 1;
-  stroke: var(--slice-border, #f3f4e7);
+  stroke: var(--slice-border, #737373);
   stroke-width: var(--slice-border-width, 0);
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
@@ -109,7 +110,7 @@ svg {
 
 .pie-outline {
   fill: none;
-  stroke: var(--pie-border, #cbd3db);
+  stroke: var(--pie-border, #777777);
   stroke-width: var(--pie-border-width, 0.35);
   vector-effect: non-scaling-stroke;
   pointer-events: none;
@@ -134,8 +135,8 @@ svg {
   font-size: 10px;
   font-weight: 700;
   dominant-baseline: central;
-  fill: var(--text-color, #e6edf3);
-  stroke: var(--water-color, #152330);
+  fill: var(--text-color, #323639);
+  stroke: var(--water-color, #fdfef8);
   stroke-width: var(--label-outline-width, 0);
   stroke-linejoin: round;
   paint-order: stroke fill;
@@ -187,10 +188,10 @@ svg {
   width: max-content;
   max-width: calc(100vw - 24px);
   padding: var(--tooltip-padding, 12px);
-  border: var(--tooltip-border-width, 1px) solid var(--tooltip-border, #cbd3db);
+  border: var(--tooltip-border-width, 1px) solid var(--tooltip-border, #777777);
   border-radius: var(--tooltip-border-radius, 3px);
-  background: var(--tooltip-background, #101820);
-  color: var(--tooltip-text, #e6edf3);
+  background: var(--tooltip-background, #fdfef8);
+  color: var(--tooltip-text, #323639);
   box-shadow: var(--tooltip-shadow, 0 8px 28px rgba(0, 0, 0, 0.2));
   font-size: var(--tooltip-font-size, 12px);
   line-height: 1.5;
@@ -212,7 +213,7 @@ svg {
 
 .tooltip-empty {
   margin: 6px 0 0;
-  color: var(--tooltip-muted-text, #a8b5c4);
+  color: var(--tooltip-muted-text, #555759);
 }
 
 
@@ -231,6 +232,12 @@ svg {
   padding: var(--tooltip-row-padding, 3px) 0;
   text-align: right;
   white-space: nowrap;
+}
+
+.map-tooltip th,
+.map-tooltip td.tooltip-count {
+  position: relative;
+  top: var(--tooltip-label-offset-y, 0px);
 }
 
 
@@ -258,7 +265,7 @@ svg {
   display: inline-block;
   width: var(--tooltip-bar-width, 100px);
   height: var(--tooltip-bar-height, 18px);
-  background: var(--tooltip-bar-track, #263747);
+  background: var(--tooltip-bar-track, #fcfae900);
   vertical-align: middle;
 }
 
@@ -299,7 +306,7 @@ svg {
   margin: 10px 0 0;
   font-size: 11px;
   line-height: 1.6;
-  color: var(--muted-text, #a8b5c4);
+  color: var(--muted-text, #555759);
 }
 
 #data-note:empty {
@@ -331,7 +338,7 @@ a:focus-visible {
 @media (min-width: 1000px) {
   main {
     display: grid;
-    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-columns: 350px auto;
     grid-template-rows: auto auto auto 1fr;
     grid-template-areas:
       "header map"
@@ -340,6 +347,8 @@ a:focus-visible {
       "notes map";
     gap: 24px 32px;
     align-items: start;
+    width: fit-content;
+    margin: 0 auto;
   }
 
   .page-header {
@@ -354,7 +363,7 @@ a:focus-visible {
   .map-key {
     grid-area: key;
     margin-bottom: 0;
-    max-width: 240px;
+    max-width: 350px;
     min-width: 0;
   }
 

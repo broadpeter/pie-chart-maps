@@ -260,7 +260,11 @@ async function drawMap() {
     projection.clipExtent([[west, 0], [east, 740]]);
     // Crop the frame without changing the visible-shape centroids used for charts.
     const { top, bottom } = mapConfig.crop;
-    d3.select("#map").attr("viewBox", `${west} ${top} ${east - west} ${bottom - top}`);
+    const cropWidth = east - west;
+    const cropHeight = bottom - top;
+    d3.select("#map").attr("viewBox", `${west} ${top} ${cropWidth} ${cropHeight}`);
+    // Set aspect ratio on container to match the geographic crop
+    document.querySelector(".map-container").style.aspectRatio = `${cropWidth} / ${cropHeight}`;
     const path = d3.geoPath(projection);
 
     const missingCountries = populationCountries
@@ -304,7 +308,7 @@ async function drawMap() {
     const formatCount = d3.format(",d");
     const formatShare = d3.format(".1%");
     const formatMillions = d3.format(".1f");
-    const formatTooltipCount = count => `${formatMillions(count / 1e6)} mn`;
+    const formatTooltipCount = count => `${formatMillions(count / 1e6)}m`;
     const pie = d3.pie()
       .sortValues(isDenominationMap ? d3.descending : null)
       .value(category => category.count);

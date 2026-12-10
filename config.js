@@ -34,7 +34,7 @@ const mapConfig = {
     fontSize: 12,
     headingFontSize: 15,
     labelFontSize: 11,
-    labelInset: 4,
+    labelInset: 2,
     // Moves percentage labels down from center; 0 centers them.
     labelOffsetY: 1,
     // Space from the chart to the tooltip; from the pointer when no chart exists.
