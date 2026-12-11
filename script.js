@@ -263,8 +263,9 @@ async function drawMap() {
     const cropWidth = east - west;
     const cropHeight = bottom - top;
     d3.select("#map").attr("viewBox", `${west} ${top} ${cropWidth} ${cropHeight}`);
-    // Set aspect ratio on container to match the geographic crop
-    document.querySelector(".map-container").style.aspectRatio = `${cropWidth} / ${cropHeight}`;
+    document.querySelector(".map-container").style.setProperty(
+      "--map-aspect-ratio", `${cropWidth} / ${cropHeight}`
+    );
     const path = d3.geoPath(projection);
 
     const missingCountries = populationCountries

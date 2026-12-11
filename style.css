@@ -57,6 +57,7 @@ h2 {
 
 .map-container {
   position: relative;
+  aspect-ratio: var(--map-aspect-ratio, auto);
   height: calc(100vh - var(--map-height-offset, 25px));
   max-height: calc(100vh - var(--map-height-offset, 25px));
   overflow-y: hidden;
@@ -328,6 +329,17 @@ a:focus-visible {
   .map-panel,
   .map-container {
     width: 100%;
+  }
+
+  .map-container {
+    height: auto;
+    aspect-ratio: auto;
+  }
+
+  #map {
+    width: 100%;
+    height: auto;
+    max-height: calc(100vh - var(--map-height-offset, 25px));
   }
 
   #religion-legend {
