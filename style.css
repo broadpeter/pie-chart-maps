@@ -357,7 +357,7 @@ a:focus-visible {
 @media (min-width: 1000px) {
   main {
     display: grid;
-    grid-template-columns: 350px auto;
+    grid-template-columns: minmax(240px, 350px) minmax(600px, auto);
     grid-template-rows: auto auto auto 1fr;
     grid-template-areas:
       "header map"
@@ -367,6 +367,7 @@ a:focus-visible {
     gap: 24px 32px;
     align-items: start;
     width: fit-content;
+    max-width: 100%;
     margin: 0 auto;
   }
 
@@ -388,6 +389,19 @@ a:focus-visible {
 
   .map-panel {
     grid-area: map;
+  }
+
+  .map-container {
+    width: calc((100vh - var(--map-height-offset, 25px)) * (var(--map-aspect-ratio, 960 / 740)));
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+  }
+
+  #map {
+    width: 100%;
+    height: auto;
+    max-height: calc(100vh - var(--map-height-offset, 25px));
   }
 
   .page-footer {
