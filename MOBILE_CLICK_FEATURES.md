@@ -48,6 +48,6 @@ Works on all modern browsers:
 - `script.js`: Added click event handlers and state management
 
 ## Notes
-- The tooltip automatically hides on window scroll or resize (unless pinned by click on some browsers)
+- Both hover and click-pinned tooltips automatically hide on window scroll, window resize, or map-container scroll, so they cannot remain detached from the map.
 - Both `index.html` (Religion map) and `denominations.html` (Denomination map) support this feature
 - Configuration for tooltip appearance (position, size, colors) remains in `config.js` and `denominations.js`

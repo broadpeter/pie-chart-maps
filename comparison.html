@@ -39,23 +39,13 @@
         <footer class="page-footer">
           <h2>Notes</h2>
           <section>
-            <p>Circle area represents total population. Slices show each country's religious composition.
-              Hover over a country or its pie to highlight it. Click to pin the tooltip; click again or press Escape to dismiss.
-              The tooltip shows ranked shares, counts in millions (m), and percentages for all four groups.</p>
-            <p>Population and religion counts: supplied <a href="data.csv">CSV</a>.
-              Other combines Buddhists, Hindus, Jews, and Other_religions.
-              Shares use summed religion counts, which may differ slightly from population totals due to rounding.</p>
+            <p>Pie chart maps like this are out of fashion. They feel more aligned to printed static maps - one artefact that can be pored over - than responsive digital design. But in many ways they are one of the clearest ways of showing categorical data across geographies. This is an example of how responsive digital design doesn't always lead to optimal visualisations.</p>
           </section>
           <section>
-            <p>Circle area uses total country populations, including transcontinental countries.
-              Charts sit at the centroids of visible country shapes. The crop includes the UK and Ireland,
-              but excludes Iceland, Malta, and Cyprus. Georgia, Armenia, Azerbaijan, and Iran provide context outlines only.</p>
+            <p>The styling and colour ideas are taken from older maps that do a good job of showing data in a way that's clear and engaging. I've aim of make this work on modern screens. Concessions include such not having labels on the maps (which is probably just laziness), but instead on tooltips, which also show the data.</p>
           </section>
           <section>
-            <p>Made with D3. Boundaries: <a href="https://www.naturalearthdata.com/">Natural Earth</a>
-              via <a href="https://github.com/topojson/world-atlas">World Atlas</a>.
-              A geographic overview, not a statement on disputed borders.
-              <a href="index.html">View this map on its own</a>.</p>
+            <p>Pie charts are particularly effective mini charts the are omnidirectional, familiar,  and easy to read the proportions.</p>
           </section>
         </footer>
       </section>
@@ -82,24 +72,7 @@
         <footer class="page-footer">
           <h2>Notes</h2>
           <section>
-            <p>Treemap square area represents total population from <a href="data.csv">data.csv</a>.
-              Rectangles represent religious percentages from <a href="data2.csv">data2.csv</a>, which does not specify a year.
-              The tooltip shows all six percentages, ranked largest first. Counts are not estimated or displayed.</p>
-            <p>Other combines other_christian, hindu, buddhist, folk, other_religion, and jewish.
-              christian_total is a redundant subtotal and is not added again.
-              Tooltip percentages retain the supplied values. Some source splits are indicative or have conflicting estimates;
-              see the CSV's note column.</p>
-            <p>Hover over a country or treemap to see its breakdown. Click to pin the tooltip; click again or press Escape to dismiss.
-              Shared styling and tooltip settings are in config.js; six-category colors are in denominations.js.</p>
-          </section>
-          <section>
-            <p>The map uses the same geographic crop and context outlines as the pie map above.</p>
-          </section>
-          <section>
-            <p>Made with D3. Boundaries: <a href="https://www.naturalearthdata.com/">Natural Earth</a>
-              via <a href="https://github.com/topojson/world-atlas">World Atlas</a>.
-              A geographic overview, not a statement on disputed borders.
-              <a href="denominations-treemap.html">View this map on its own</a>.</p>
+            <p>The same proportional data can also be shown using mini treemaps. Along with pie chart maps, these have been used historically for ethnographic and other categorical data mapping. They have different advantages and disadvantages in terms of clarity, as well as a different feel.</p>
           </section>
         </footer>
       </section>

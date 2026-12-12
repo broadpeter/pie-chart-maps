@@ -699,20 +699,16 @@ async function drawMap() {
     });
     
     d3.select(window).on(`scroll.${eventNamespace} resize.${eventNamespace}`, () => {
-      if (clickableTooltipActive) {
-        highlightCountry(null);
-        clickableTooltipActive = false;
-        lastTouchTapCode = null;
-      }
+      highlightCountry(null);
+      clickableTooltipActive = false;
+      lastTouchTapCode = null;
     });
     
     // Dismiss tooltip on map container scroll (horizontal on all viewports, vertical on mobile)
     d3.select(root.querySelector(".map-container")).on(`scroll.${eventNamespace}`, () => {
-      if (clickableTooltipActive) {
-        highlightCountry(null);
-        clickableTooltipActive = false;
-        lastTouchTapCode = null;
-      }
+      highlightCountry(null);
+      clickableTooltipActive = false;
+      lastTouchTapCode = null;
     });
     
     d3.select(document.fonts).on(`loadingdone.${eventNamespace}`, () => {
@@ -935,6 +931,25 @@ async function drawMap() {
         .attr("fill", category => category.color);
     }
     religionLegend.append("span").text(category => category.name);
+
+    if (religionCategories.length === 4) {
+      const legendElement = religionLegend.node().parentElement;
+      function updateLegendLayout() {
+        const items = Array.from(legendElement.children);
+        const itemWidth = items.reduce((total, item) =>
+          total + Array.from(item.children).reduce((width, child) =>
+            width + child.getBoundingClientRect().width, 0) +
+          parseFloat(getComputedStyle(item).columnGap), 0);
+        const rowWidth = itemWidth +
+          (items.length - 1) * parseFloat(getComputedStyle(legendElement).columnGap);
+        legendElement.classList.toggle("is-single-row",
+          rowWidth <= legendElement.clientWidth);
+      }
+      new ResizeObserver(updateLegendLayout).observe(legendElement);
+      document.fonts.ready.then(updateLegendLayout);
+      document.fonts.addEventListener("loadingdone", updateLegendLayout);
+      updateLegendLayout();
+    }
 
     status.hidden = true;
   } catch (error) {
