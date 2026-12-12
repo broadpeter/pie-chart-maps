@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Europe | Religion maps</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="config.js"></script>
+    <script defer src="denominations.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main class="stacked-maps">
+      <section class="map-section" data-map-section aria-labelledby="religion-heading">
+        <header class="page-header">
+          <h1 id="religion-heading">Europe</h1>
+          <p class="subtitle">Religion &amp; population</p>
+        </header>
+        <section class="atlas-layout" aria-label="Religion and population map">
+          <aside class="map-key">
+            <ul class="religion-legend" aria-label="Religion color legend"></ul>
+          </aside>
+          <figure class="map-panel">
+            <div class="map-container">
+              <span id="religion-map-title" hidden>Map of Europe</span>
+              <svg class="map-svg" viewBox="0 0 960 740" role="img" aria-labelledby="religion-map-title religion-map-description">
+                <desc id="religion-map-description">A Europe-centered conic conformal map cropped from Portugal to the Black Sea. Circle area represents population; slices show Christian, Muslim, Other, and Unaffiliated shares. Countries without data and context countries have outlines only.</desc>
+              </svg>
+              <p class="map-status" role="status">Loading map...</p>
+            </div>
+            <figcaption class="data-note" role="status"></figcaption>
+          </figure>
+        </section>
+        <footer class="page-footer">
+          <h2>Notes</h2>
+          <section>
+            <p>Circle area represents total population. Slices show each country's religious composition.
+              Hover over a country or its pie to highlight it. Click to pin the tooltip; click again or press Escape to dismiss.
+              The tooltip shows ranked shares, counts in millions (m), and percentages for all four groups.</p>
+            <p>Population and religion counts: supplied <a href="data.csv">CSV</a>.
+              Other combines Buddhists, Hindus, Jews, and Other_religions.
+              Shares use summed religion counts, which may differ slightly from population totals due to rounding.</p>
+          </section>
+          <section>
+            <p>Circle area uses total country populations, including transcontinental countries.
+              Charts sit at the centroids of visible country shapes. The crop includes the UK and Ireland,
+              but excludes Iceland, Malta, and Cyprus. Georgia, Armenia, Azerbaijan, and Iran provide context outlines only.</p>
+          </section>
+          <section>
+            <p>Made with D3. Boundaries: <a href="https://www.naturalearthdata.com/">Natural Earth</a>
+              via <a href="https://github.com/topojson/world-atlas">World Atlas</a>.
+              A geographic overview, not a statement on disputed borders.
+              <a href="index.html">View this map on its own</a>.</p>
+          </section>
+        </footer>
+      </section>
+      <section class="map-section" data-map-section aria-labelledby="denominations-heading">
+        <header class="page-header">
+          <h1 id="denominations-heading">Europe</h1>
+          <p class="subtitle">Religion &amp; denominations (treemap)</p>
+        </header>
+        <section class="atlas-layout" aria-label="Denomination treemap">
+          <aside class="map-key">
+            <ul class="religion-legend" aria-label="Denomination color legend"></ul>
+          </aside>
+          <figure class="map-panel">
+            <div class="map-container">
+              <span id="denominations-map-title" hidden>Map of European religious denominations</span>
+              <svg class="map-svg" data-religion-groups="denominations" data-chart="treemap" data-collision="rect" viewBox="0 0 960 740" role="img" aria-labelledby="denominations-map-title denominations-map-description">
+                <desc id="denominations-map-description">The same Europe crop, with country treemap squares sized by population. Rectangles show Catholic, Protestant, Orthodox, Muslim, Other, and Unaffiliated percentages. Treemaps are arranged near country centers with rectangular collision avoidance.</desc>
+              </svg>
+              <p class="map-status" role="status">Loading map...</p>
+            </div>
+            <figcaption class="data-note" role="status"></figcaption>
+          </figure>
+        </section>
+        <footer class="page-footer">
+          <h2>Notes</h2>
+          <section>
+            <p>Treemap square area represents total population from <a href="data.csv">data.csv</a>.
+              Rectangles represent religious percentages from <a href="data2.csv">data2.csv</a>, which does not specify a year.
+              The tooltip shows all six percentages, ranked largest first. Counts are not estimated or displayed.</p>
+            <p>Other combines other_christian, hindu, buddhist, folk, other_religion, and jewish.
+              christian_total is a redundant subtotal and is not added again.
+              Tooltip percentages retain the supplied values. Some source splits are indicative or have conflicting estimates;
+              see the CSV's note column.</p>
+            <p>Hover over a country or treemap to see its breakdown. Click to pin the tooltip; click again or press Escape to dismiss.
+              Shared styling and tooltip settings are in config.js; six-category colors are in denominations.js.</p>
+          </section>
+          <section>
+            <p>The map uses the same geographic crop and context outlines as the pie map above.</p>
+          </section>
+          <section>
+            <p>Made with D3. Boundaries: <a href="https://www.naturalearthdata.com/">Natural Earth</a>
+              via <a href="https://github.com/topojson/world-atlas">World Atlas</a>.
+              A geographic overview, not a statement on disputed borders.
+              <a href="denominations-treemap.html">View this map on its own</a>.</p>
+          </section>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>

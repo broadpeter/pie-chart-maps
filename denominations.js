@@ -1,5 +1,5 @@
-// Colors for this copy; shared styling and tooltip settings remain in config.js.
-mapConfig.religionColors = {
+// Denomination map colors; shared styling and tooltip settings remain in config.js.
+const denominationColors = {
   Catholic: "#b68dcf",
   Protestant: "#91b2ed",
   Orthodox: "#fb88c0",

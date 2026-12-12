@@ -1,4 +1,10 @@
-const status = document.querySelector("#status");
+function initializeMap(root, mapConfig, instanceId) {
+const mapElement = root.querySelector(".map-svg, #map");
+const status = root.querySelector(".map-status, #status");
+const dataNote = root.querySelector(".data-note, #data-note");
+const tooltipId = instanceId ? `country-tooltip-${instanceId}` : "country-tooltip";
+const eventNamespace = `map-tooltip${instanceId}`;
+const landClipId = instanceId ? `land-clip-${instanceId}` : "land-clip";
 
 // ISO numeric codes; transcontinental countries are clipped to this map view.
 const europeanCountries = new Set([
@@ -27,7 +33,10 @@ const countryInitials = {
 // Georgia, Armenia, Azerbaijan, and Iran provide context outlines only.
 const contextCountries = new Set(["268", "051", "031", "364"]);
 
-const isDenominationMap = document.querySelector("#map").dataset.religionGroups === "denominations";
+const isDenominationMap = mapElement.dataset.religionGroups === "denominations";
+if (isDenominationMap && typeof denominationColors !== "undefined") {
+  mapConfig = { ...mapConfig, religionColors: denominationColors };
+}
 const religionCategoryNames = isDenominationMap ?
   ["Catholic", "Protestant", "Orthodox", "Muslim", "Other", "Unaffiliated"] :
   ["Christian", "Muslim", "Other", "Unaffiliated"];
@@ -211,7 +220,7 @@ function countryCode(country) {
 async function drawMap() {
   try {
     applyMapConfig();
-    const isTreemap = document.querySelector("#map").dataset.chart === "treemap";
+    const isTreemap = mapElement.dataset.chart === "treemap";
     if (!window.d3 || !window.topojson) {
       throw new Error("The map libraries could not be loaded.");
     }
@@ -262,8 +271,8 @@ async function drawMap() {
     const { top, bottom } = mapConfig.crop;
     const cropWidth = east - west;
     const cropHeight = bottom - top;
-    d3.select("#map").attr("viewBox", `${west} ${top} ${cropWidth} ${cropHeight}`);
-    document.querySelector(".map-container").style.setProperty(
+    d3.select(mapElement).attr("viewBox", `${west} ${top} ${cropWidth} ${cropHeight}`);
+    root.querySelector(".map-container").style.setProperty(
       "--map-aspect-ratio", `${cropWidth} / ${cropHeight}`
     );
     const path = d3.geoPath(projection);
@@ -273,7 +282,7 @@ async function drawMap() {
       .map(country => country.properties.name);
     if (missingCountries.length) {
       console.warn("No CSV data for:", missingCountries.join(", "));
-      document.querySelector("#data-note").textContent =
+      dataNote.textContent =
         `No CSV data for ${missingCountries.join(", ")}. Outlines only; no ${isTreemap ? "treemaps" : "pie charts"}.`;
     }
     const missingPopulation = populationCountries
@@ -282,7 +291,7 @@ async function drawMap() {
       .map(country => country.properties.name);
     if (missingPopulation.length) {
       console.warn("No data.csv population for:", missingPopulation.join(", "));
-      document.querySelector("#data-note").textContent +=
+      dataNote.textContent +=
         ` No data.csv population for ${missingPopulation.join(", ")}. Outlines only.`;
     }
 
@@ -317,7 +326,7 @@ async function drawMap() {
       .innerRadius(0)
       .outerRadius(slice => radius(slice.data.population));
 
-    const countryShapes = d3.select("#map")
+    const countryShapes = d3.select(mapElement)
       .append("g")
       .selectAll("path")
       .data(countries)
@@ -333,7 +342,7 @@ async function drawMap() {
         return religionData.has(countryCode(country)) ? name : `${name} (no CSV data)`;
       });
 
-    const countryCharts = d3.select("#map")
+    const countryCharts = d3.select(mapElement)
       .append("g")
       .selectAll("g")
       .data(populations.sort((a, b) => b.population - a.population))
@@ -343,7 +352,7 @@ async function drawMap() {
 
     // Apply collision/force simulation for treemaps to prevent overlaps
     // Skip collision if data-collision="off" (for experimental versions)
-    const collisionMode = document.querySelector("#map").dataset.collision;
+    const collisionMode = mapElement.dataset.collision;
     if (isTreemap && collisionMode !== "off") {
       const gap = collisionMode === "rect" ? 2 : 3;  // 2px for rect method, 3px for legacy
       
@@ -408,7 +417,7 @@ async function drawMap() {
 
       // Debug: Add rectangles showing collision boundaries
       if (mapConfig.showDebugCollisionCircles) {
-        d3.select("#map").append("g").attr("id", "collision-debug")
+        d3.select(mapElement).append("g").attr("class", "collision-debug")
           .selectAll("rect")
           .data(nodes)
           .join("rect")
@@ -427,7 +436,7 @@ async function drawMap() {
     countryCharts.attr("transform", country => `translate(${country.center[0]}, ${country.center[1]})`);
 
     const tooltip = d3.select("body").append("div")
-      .attr("id", "country-tooltip")
+      .attr("id", tooltipId)
       .attr("class", "map-tooltip")
       .attr("role", "tooltip")
       .property("hidden", true);
@@ -462,7 +471,7 @@ async function drawMap() {
       tooltip.selectAll("*").remove();
       tooltip.classed("is-stacked", false);
       tooltip.property("hidden", code === null);
-      d3.select("#map").attr("aria-describedby", code === null ? null : "country-tooltip");
+      d3.select(mapElement).attr("aria-describedby", code === null ? null : tooltipId);
       if (code === null) return;
 
       const country = religionData.get(code);
@@ -599,7 +608,7 @@ async function drawMap() {
           next: chart.nextSibling,
         };
         // Move only the active chart above the borders, not the whole chart layer.
-        moveChart(chart, document.querySelector("#map"), null);
+        moveChart(chart, mapElement, null);
       }
       countryCharts.classed("is-highlighted", country => country.code === code);
     }
@@ -609,7 +618,7 @@ async function drawMap() {
     let lastTouchTapTime = 0;
 
     // Delegation keeps hover stable when the active pie changes SVG parents.
-    d3.select("#map")
+    d3.select(mapElement)
       .on("pointermove", event => {
         if (clickableTooltipActive) return;
         const chart = event.target.closest(".country-pie, .country-treemap");
@@ -680,15 +689,16 @@ async function drawMap() {
         event.stopPropagation();
       });
     
-    d3.select("body").on("click", event => {
-      if (clickableTooltipActive && !event.target.closest("#map, #country-tooltip")) {
+    d3.select("body").on(`click.${eventNamespace}`, event => {
+      if (clickableTooltipActive && !mapElement.contains(event.target) &&
+          !tooltip.node().contains(event.target)) {
         highlightCountry(null);
         clickableTooltipActive = false;
         lastTouchTapCode = null;
       }
     });
     
-    d3.select(window).on("scroll.map-tooltip resize.map-tooltip", () => {
+    d3.select(window).on(`scroll.${eventNamespace} resize.${eventNamespace}`, () => {
       if (clickableTooltipActive) {
         highlightCountry(null);
         clickableTooltipActive = false;
@@ -697,7 +707,7 @@ async function drawMap() {
     });
     
     // Dismiss tooltip on map container scroll (horizontal on all viewports, vertical on mobile)
-    d3.select(".map-container").on("scroll.map-tooltip", () => {
+    d3.select(root.querySelector(".map-container")).on(`scroll.${eventNamespace}`, () => {
       if (clickableTooltipActive) {
         highlightCountry(null);
         clickableTooltipActive = false;
@@ -705,12 +715,12 @@ async function drawMap() {
       }
     });
     
-    d3.select(document.fonts).on("loadingdone.map-tooltip", () => {
+    d3.select(document.fonts).on(`loadingdone.${eventNamespace}`, () => {
       if (clickableTooltipActive) return;
       highlightCountry(null);
       lastTouchTapCode = null;
     });
-    d3.select(document).on("keydown.map-tooltip", event => {
+    d3.select(document).on(`keydown.${eventNamespace}`, event => {
       if (event.key === "Escape") {
         highlightCountry(null);
         clickableTooltipActive = false;
@@ -784,7 +794,7 @@ async function drawMap() {
         displayedNames.has(country.properties.name)
       ),
     });
-    d3.select("#map")
+    d3.select(mapElement)
       .append("path")
       .datum(boundaries)
       .attr("class", "country-borders")
@@ -800,7 +810,7 @@ async function drawMap() {
           displayedNames.has(country.properties.name)
         ),
       }, (a, b) => a === b); // Only exterior arcs
-      d3.select("#map")
+      d3.select(mapElement)
         .append("path")
         .datum(landFrame)
         .attr("class", "map-frame")
@@ -809,9 +819,9 @@ async function drawMap() {
         .attr("d", path);
     } else if (mapConfig.frameType === "full") {
       // Add a full rectangular frame
-      const svg = d3.select("#map");
+      const svg = d3.select(mapElement);
       const viewBox = svg.attr("viewBox").split(" ").map(Number);
-      d3.select("#map")
+      d3.select(mapElement)
         .append("rect")
         .attr("class", "map-frame")
         .attr("aria-hidden", "true")
@@ -822,7 +832,7 @@ async function drawMap() {
         .attr("stroke-width", mapConfig.frameStrokeWidth);
     } else if (mapConfig.frameType === "land-frame") {
       // Create a rectangular frame but only draw it where it touches land
-      const svg = d3.select("#map");
+      const svg = d3.select(mapElement);
       const viewBox = svg.attr("viewBox").split(" ").map(Number);
       const [x0, y0, width, height] = viewBox;
       const x1 = x0 + width;
@@ -851,12 +861,12 @@ async function drawMap() {
       
       // Draw the frame, but use a clip path based on land boundaries
       svg.append("defs").append("clipPath")
-        .attr("id", "land-clip")
+        .attr("id", landClipId)
         .append("path")
         .attr("d", landPathData);
       
       svg.append("g")
-        .attr("clip-path", "url(#land-clip)")
+        .attr("clip-path", `url(#${landClipId})`)
         .append("rect")
         .attr("class", "map-frame")
         .attr("aria-hidden", "true")
@@ -869,7 +879,7 @@ async function drawMap() {
     }
 
     if (!isTreemap && mapConfig.showCountryLabels) {
-      d3.select("#map")
+      d3.select(mapElement)
         .append("g")
         .attr("class", "country-labels")
         .attr("aria-hidden", "true")
@@ -884,7 +894,7 @@ async function drawMap() {
         .text(country => countryInitials[country.code]);
     }
 
-    const religionLegend = d3.select("#religion-legend")
+    const religionLegend = d3.select(root.querySelector(".religion-legend, #religion-legend"))
       .selectAll("li")
       .data(religionCategories)
       .join("li");
@@ -936,4 +946,13 @@ async function drawMap() {
 }
 
 drawMap();
+}
+
+const mapSections = document.querySelectorAll("[data-map-section]");
+if (mapSections.length) {
+  mapSections.forEach((section, index) =>
+    initializeMap(section, typeof mapConfig === "undefined" ? undefined : mapConfig, index + 1));
+} else {
+  initializeMap(document, typeof mapConfig === "undefined" ? undefined : mapConfig, "");
+}
 

@@ -60,6 +60,17 @@ Works on all modern browsers:
 
 ## Viewing
 
+### Stacked comparison page
+
+Open [comparison.html](comparison.html) to view the original four-category pie map
+above the six-category denomination treemap. Each repeats the existing responsive
+header, legend, map, and notes layout, with independent tooltips.
+The existing standalone pages remain available.
+
+The shared renderer initializes each `data-map-section` separately, using unique
+tooltip and clip-path IDs and event namespaces. `denominations.js` supplies
+`denominationColors` without changing the original pie map's palette.
+
 ### Live URLs
 - **Pie Chart Version**: http://localhost:8765/denominations.html
 - **Treemap Version**: http://localhost:8765/denominations-treemap.html
